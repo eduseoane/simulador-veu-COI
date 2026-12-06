@@ -4896,7 +4896,30 @@ const END_TOKEN_RE = /\[\s*END[_ ]?CALL\s*\]/gi;
 // ============================================================================
 // 4. INICIALITZACIÓ I INTERFÍCIE
 // ============================================================================
+// ---- Actualització automàtica ----
+// GitHub Pages deixa la pàgina en memòria cau uns 10 minuts. En carregar, es comprova
+// si al servidor hi ha una versió més nova i, si n'hi ha, es recarrega sola.
+const APP_VERSION = '20261206-2224';
+function checkForUpdate() {
+  if (!/^https?:/.test(location.protocol) || location.hostname.indexOf('github.io') === -1) return;
+  fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' })
+    .then(function(r) { return r.ok ? r.text() : ''; })
+    .then(function(txt) {
+      const m = txt.match(/const APP_VERSION = '([^']+)'/);
+      if (!m || m[1] === APP_VERSION) return;
+      // Evita recàrregues en bucle si el navegador s'entossudeix a servir la còpia antiga
+      let tried = '';
+      try { tried = sessionStorage.getItem('sim_update_tried') || ''; } catch (e) {}
+      if (tried === m[1]) return;
+      try { sessionStorage.setItem('sim_update_tried', m[1]); } catch (e) {}
+      if (state && state.callActive) return;
+      location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash);
+    })
+    .catch(function() {});
+}
+
 window.addEventListener('load', function() {
+  checkForUpdate();
   if (!I18N[state.lang]) state.lang = 'ca-ES';
   document.getElementById('lang-select').value = state.lang;
   applyI18n();
