@@ -243,14 +243,25 @@
     .brief-compact .margin-box { font-size: 0.8rem; padding: 6px 8px; }
     .gl-search { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
 
+    .report-info { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 16px; }
+    .report-info th { text-align: left; color: var(--muted); font-weight: 600; padding: 5px 10px 5px 0; width: 30%; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .report-info td { padding: 5px 0; border-bottom: 1px solid var(--border); }
+    .pdf-msg { color: var(--danger); font-size: 0.88rem; font-weight: 600; width: 100%; }
+    .pdf-hint { color: var(--muted); font-size: 0.8rem; width: 100%; }
+    .print-only { display: none; }
+    .report-footer { margin-top: 16px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
     @media print {
+      @page { margin: 14mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body { background: #fff; }
-      body * { visibility: hidden; }
-      #feedback-panel, #feedback-panel * { visibility: visible; }
-      #feedback-panel { position: absolute; left: 0; top: 0; width: 100%; border: none; margin: 0; }
+      header, #frame-banner, #catalog-view, #modal, #prep-panel, .call-layout, #call-view > div:first-child { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      #feedback-panel { border: none; margin: 0; padding: 0; box-shadow: none; }
       .no-print { display: none !important; }
+      .print-only { display: inline !important; }
       .eval-transcript { display: block !important; }
       .print-logo { display: block !important; height: 44px; margin-bottom: 10px; }
+      .crit, .eval-box, .metric, .report-info tr { break-inside: avoid; }
     }
     .print-logo { display: none; }
   </style>
@@ -546,6 +557,9 @@ const I18N = {
       "<b>Durada màxima:</b> {min} minuts. En arribar-hi, l'interlocutor tanca la trucada.",
       "<b>Final:</b> la trucada s'acaba quan arribeu a un acord i l'interlocutor s'acomiada, quan t'acomiades tu, quan l'interlocutor penja (silencis, evasives o temps) o quan prems «Penjar». Després, genera l'avaluació."
     ],
+    btnPdf: "Descarregar PDF", nameRequired: "Escriu el teu nom i cognoms abans de descarregar el PDF.", pdfHint: "Al quadre que s'obrirà, tria «Desa com a PDF» com a destinació i desa el fitxer.",
+    lblStudentFull: "Alumne/a", lblCallDate: "Trucada", lblCase: "Cas", lblRole: "Tipus d'empresa", lblCategory: "Tipus de trucada", lblLevel: "Nivell", lblLanguage: "Idioma", lblReportId: "ID de l'informe", lblGenerated: "Avaluació generada", lblCaseMargin: "Marge d'actuació del cas", metInterruptions: "Interrupcions", fromTo: "de {a} a {b}",
+    reportFooter: "Informe generat pel Simulador de Veu IA · Institut Poblenou. L'avaluació la genera la IA, és orientativa i la revisa el professorat.",
     btnGlossary: "Glossari", lblSituation: "Situació", lblObjective: "Objectiu", lblMargin: "Marge d'actuació", lblSheet: "Fitxa", lblGlossary: "Glossari del cas", lblTips: "Consells", btnShowTips: "Mostrar consells", hideSheet: "Amagar la fitxa", showSheet: "Mostrar la fitxa",
     lblCan: "Pots oferir", lblApproval: "Amb autorització", lblCannot: "No pots", glossaryTitle: "Glossari de comerç internacional", glossarySearch: "Cerca un terme…",
     marginStatus: { within: "Dins del marge", excess: "Amb excés de concessions", exceeded: "Fora del límit autoritzat" }, evalMargin: "Ús del marge d'actuació", metTips: "Consells consultats", yes: "Sí", no: "No",
@@ -630,6 +644,9 @@ const I18N = {
       "<b>Duración máxima:</b> {min} minutos. Al llegar, el interlocutor cierra la llamada.",
       "<b>Final:</b> la llamada termina cuando llegáis a un acuerdo y el interlocutor se despide, cuando te despides tú, cuando el interlocutor cuelga (silencios, evasivas o tiempo) o cuando pulsas «Colgar». Después, genera la evaluación."
     ],
+    btnPdf: "Descargar PDF", nameRequired: "Escribe tu nombre y apellidos antes de descargar el PDF.", pdfHint: "En el cuadro que se abrirá, elige «Guardar como PDF» como destino y guarda el archivo.",
+    lblStudentFull: "Alumno/a", lblCallDate: "Llamada", lblCase: "Caso", lblRole: "Tipo de empresa", lblCategory: "Tipo de llamada", lblLevel: "Nivel", lblLanguage: "Idioma", lblReportId: "ID del informe", lblGenerated: "Evaluación generada", lblCaseMargin: "Margen de actuación del caso", metInterruptions: "Interrupciones", fromTo: "de {a} a {b}",
+    reportFooter: "Informe generado por el Simulador de Voz IA · Institut Poblenou. La evaluación la genera la IA, es orientativa y la revisa el profesorado.",
     btnGlossary: "Glosario", lblSituation: "Situación", lblObjective: "Objetivo", lblMargin: "Margen de actuación", lblSheet: "Ficha", lblGlossary: "Glosario del caso", lblTips: "Consejos", btnShowTips: "Mostrar consejos", hideSheet: "Ocultar la ficha", showSheet: "Mostrar la ficha",
     lblCan: "Puedes ofrecer", lblApproval: "Con autorización", lblCannot: "No puedes", glossaryTitle: "Glosario de comercio internacional", glossarySearch: "Busca un término…",
     marginStatus: { within: "Dentro del margen", excess: "Con exceso de concesiones", exceeded: "Fuera del límite autorizado" }, evalMargin: "Uso del margen de actuación", metTips: "Consejos consultados", yes: "Sí", no: "No",
@@ -714,6 +731,9 @@ const I18N = {
       "<b>Maximum length:</b> {min} minutes. When it is reached, the caller ends the call.",
       "<b>End:</b> the call ends when you reach an agreement and the caller says goodbye, when you say goodbye, when the caller hangs up (silences, evasive answers or time) or when you press «Hang up». Then generate your feedback."
     ],
+    btnPdf: "Download PDF", nameRequired: "Enter your full name before downloading the PDF.", pdfHint: "In the dialog that opens, choose «Save as PDF» as the destination and save the file.",
+    lblStudentFull: "Student", lblCallDate: "Call", lblCase: "Case", lblRole: "Company type", lblCategory: "Call type", lblLevel: "Level", lblLanguage: "Language", lblReportId: "Report ID", lblGenerated: "Feedback generated", lblCaseMargin: "Authority in this case", metInterruptions: "Interruptions", fromTo: "from {a} to {b}",
+    reportFooter: "Report generated by the AI Voice Simulator · Institut Poblenou. The feedback is AI-generated, indicative and reviewed by the teacher.",
     btnGlossary: "Glossary", lblSituation: "Situation", lblObjective: "Objective", lblMargin: "Your authority", lblSheet: "Case file", lblGlossary: "Case glossary", lblTips: "Tips", btnShowTips: "Show tips", hideSheet: "Hide case file", showSheet: "Show case file",
     lblCan: "You can offer", lblApproval: "With approval", lblCannot: "You cannot", glossaryTitle: "International trade glossary", glossarySearch: "Search for a term…",
     marginStatus: { within: "Within authority", excess: "Over-conceded", exceeded: "Beyond authorised limit" }, evalMargin: "Use of authority", metTips: "Tips viewed", yes: "Yes", no: "No",
@@ -798,6 +818,9 @@ const I18N = {
       "<b>Durée maximale :</b> {min} minutes. Une fois atteinte, l'interlocuteur met fin à l'appel.",
       "<b>Fin :</b> l'appel se termine quand vous trouvez un accord et que l'interlocuteur prend congé, quand vous prenez congé, quand l'interlocuteur raccroche (silences, réponses évasives ou temps) ou quand vous cliquez sur « Raccrocher ». Générez ensuite le bilan."
     ],
+    btnPdf: "Télécharger le PDF", nameRequired: "Saisissez vos nom et prénom avant de télécharger le PDF.", pdfHint: "Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF » comme destination et enregistrez le fichier.",
+    lblStudentFull: "Apprenant·e", lblCallDate: "Appel", lblCase: "Cas", lblRole: "Type d'entreprise", lblCategory: "Type d'appel", lblLevel: "Niveau", lblLanguage: "Langue", lblReportId: "ID du rapport", lblGenerated: "Bilan généré", lblCaseMargin: "Marge de manœuvre du cas", metInterruptions: "Interruptions", fromTo: "de {a} à {b}",
+    reportFooter: "Rapport généré par le Simulateur Vocal IA · Institut Poblenou. Le bilan est généré par l'IA, indicatif et relu par l'enseignant.",
     btnGlossary: "Glossaire", lblSituation: "Situation", lblObjective: "Objectif", lblMargin: "Marge de manœuvre", lblSheet: "Fiche", lblGlossary: "Glossaire du cas", lblTips: "Conseils", btnShowTips: "Afficher les conseils", hideSheet: "Masquer la fiche", showSheet: "Afficher la fiche",
     lblCan: "Vous pouvez offrir", lblApproval: "Avec accord", lblCannot: "Vous ne pouvez pas", glossaryTitle: "Glossaire du commerce international", glossarySearch: "Rechercher un terme…",
     marginStatus: { within: "Dans la marge", excess: "Concessions excessives", exceeded: "Au-delà de la limite autorisée" }, evalMargin: "Usage de la marge de manœuvre", metTips: "Conseils consultés", yes: "Oui", no: "Non",
@@ -4776,6 +4799,8 @@ function startCall() {
 
 function beginCallSession() {
   state.callActive = true;
+  state.callStartedAt = new Date().toISOString();
+  state.callEndedAt = null;
   setPrepCollapsed(true);
   state.messages = [];
   state.callSeconds = 0;
@@ -4811,6 +4836,7 @@ function beginCallSession() {
 
 function endCall(reason) {
   const wasActive = state.callActive;
+  if (wasActive) state.callEndedAt = new Date().toISOString();
   state.callActive = false;
   state.isThinking = false;
   state.finalText = '';
@@ -4841,7 +4867,7 @@ function handleStudentInput(text) {
   stopListening();
   clearSilenceTimer();
   appendMessage('user', text);
-  state.messages.push({ role: 'user', content: text });
+  state.messages.push({ role: 'user', content: text, t: state.callSeconds });
   sendToAI();
 }
 
@@ -4899,7 +4925,7 @@ function sendToAI() {
       const wantsEnd = /\[\s*END[_ ]?CALL\s*\]/i.test(raw) || state.forceEnd;
       const clean = cleanReply(raw.replace(END_TOKEN_RE, ''));
       if (clean) {
-        state.messages.push({ role: 'assistant', content: clean });
+        state.messages.push({ role: 'assistant', content: clean, t: state.callSeconds });
         appendMessage('assistant', clean);
       }
       speakText(clean, function() {
@@ -5378,8 +5404,13 @@ function generateFeedback() {
         overall: Math.round(avg * 10) / 10,
         metrics: metrics,
         data: data,
-        transcript: state.messages.filter(function(m) { return !m.hidden; }).map(function(m) { return { role: m.role, content: m.content }; }),
-        student: loadJSON('sim_student_name', '')
+        transcript: state.messages.filter(function(m) { return !m.hidden; }).map(function(m) { return { role: m.role, content: m.content, t: m.t }; }),
+        student: loadJSON('sim_student_name', ''),
+        role: c.role,
+        category: c.category,
+        callStart: state.callStartedAt,
+        callEnd: state.callEndedAt || new Date().toISOString(),
+        reportId: makeReportId(c.id, state.callStartedAt)
       };
       state.lastEval = report;
       saveToHistory(report);
@@ -5402,20 +5433,23 @@ function renderEvaluation(r, targetId) {
   // L'informe es mostra amb les etiquetes de l'idioma en què es va fer
   if (r.lang && I18N[r.lang]) state.lang = r.lang;
   const outcome = d.outcome && t('outcome')[d.outcome] ? d.outcome : 'partial';
-  const date = new Date(r.date);
+  const info = reportInfo(r);
   let html = '';
   html += '<img class="print-logo" src="' + document.getElementById('school-logo').src + '" alt="">';
   html += '<div class="eval-head"><div>' +
     '<h2>📋 ' + escapeHtml(t('evalTitle')) + '</h2>' +
     '<div class="meta">' + escapeHtml(r.caseId + ' · ' + r.title) + '</div>' +
-    '<div class="meta">' + escapeHtml(t('diffLabels')[r.difficulty] + ' · ' + date.toLocaleString(r.lang)) + '</div>' +
-    '<div class="eval-student"><label class="meta">' + escapeHtml(t('evalStudent')) + ': </label>' +
-      '<input type="text" value="' + escapeHtml(r.student || '') + '" oninput="updateStudentName(this.value)"></div>' +
+    '<div class="eval-student no-print"><label class="meta">' + escapeHtml(t('evalStudent')) + ': </label>' +
+      '<input id="eval-student-input" type="text" value="' + escapeHtml(r.student || '') + '" oninput="updateStudentName(this.value)"></div>' +
     '</div>' +
     '<div class="overall-box"><div class="meta">' + escapeHtml(t('evalOverall')) + '</div>' +
       '<div class="overall-score" style="color:' + scoreColor(r.overall) + '">' + r.overall.toFixed(1) + '</div>' +
       '<span class="outcome-pill out-' + outcome + '">' + escapeHtml(t('outcome')[outcome]) + '</span>' +
     '</div></div>';
+
+  html += '<table class="report-info"><tbody>' + info.map(function(row) {
+    return '<tr><th>' + escapeHtml(row[0]) + '</th><td' + (row[2] ? ' id="' + row[2] + '"' : '') + '>' + escapeHtml(row[1]) + '</td></tr>';
+  }).join('') + '</tbody></table>';
 
   if (d.outcome_comment) html += '<p style="margin-bottom:14px; font-size:0.92rem;">' + escapeHtml(d.outcome_comment) + '</p>';
 
@@ -5425,6 +5459,7 @@ function renderEvaluation(r, targetId) {
     '<div class="metric"><b>' + (m.turns || 0) + '</b><span>' + escapeHtml(t('metTurns')) + '</span></div>' +
     '<div class="metric"><b>' + (m.avgWords || 0) + '</b><span>' + escapeHtml(t('metWords')) + '</span></div>' +
     '<div class="metric"><b>' + (m.silences || 0) + '</b><span>' + escapeHtml(t('metSilences')) + '</span></div>' +
+    '<div class="metric"><b>' + (m.interruptions || 0) + '</b><span>' + escapeHtml(t('metInterruptions')) + '</span></div>' +
     (m.tipsViewed === true || m.tipsViewed === false ? '<div class="metric"><b>' + escapeHtml(m.tipsViewed ? t('yes') : t('no')) + '</b><span>' + escapeHtml(t('metTips')) + '</span></div>' : '') +
   '</div>';
 
@@ -5458,20 +5493,76 @@ function renderEvaluation(r, targetId) {
     '<div class="eval-box"><h3>➕ ' + escapeHtml(t('evalVocabSuggested')) + '</h3><div class="chips">' + (chips(d.vocabulary_suggested, 'sug') || '—') + '</div></div>' +
   '</div>';
 
+  const caseObj = CASES_DB.find(function(x) { return x.id === r.caseId; });
+  if (caseObj) {
+    const cl = getLocalizedCase(caseObj, r.lang);
+    html += '<div class="eval-box" style="margin-top:16px;"><h3>⚖️ ' + escapeHtml(t('lblCaseMargin')) + '</h3>' +
+      '<p style="font-size:0.85rem; margin-bottom:4px;">🟢 ' + escapeHtml(cl.can) + '</p>' +
+      '<p style="font-size:0.85rem; margin-bottom:4px;">🟡 ' + escapeHtml(cl.approval) + '</p>' +
+      '<p style="font-size:0.85rem;">🔴 ' + escapeHtml(cl.cannot) + '</p></div>';
+  }
+
   html += '<div class="eval-actions no-print">' +
     '<button class="btn btn-outline" onclick="copyEvaluation(this)">📄 ' + escapeHtml(t('btnCopy')) + '</button>' +
-    '<button class="btn btn-primary" onclick="printEvaluation()">🖨️ ' + escapeHtml(t('btnPrint')) + '</button>' +
+    '<button class="btn btn-primary" onclick="printEvaluation()">⬇️ ' + escapeHtml(t('btnPdf')) + '</button>' +
+    '<div id="pdf-msg" class="pdf-msg"></div>' +
+    '<div class="pdf-hint">' + escapeHtml(t('pdfHint')) + '</div>' +
   '</div>';
 
-  html += '<div class="eval-transcript" style="display:none;"><b>' + escapeHtml(t('transcriptLbl')) + '</b>\n' +
-    escapeHtml((r.transcript || []).map(function(x) { return (x.role === 'user' ? t('userLbl') : t('aiLbl')) + ': ' + x.content; }).join('\n')) + '</div>';
+  html += '<div class="eval-transcript"><b>' + escapeHtml(t('transcriptLbl')) + '</b>\n' +
+    escapeHtml(transcriptLines(r).join('\n')) + '</div>';
+  html += '<div class="report-footer">' + escapeHtml(t('reportFooter')) + ' · ' + escapeHtml(r.reportId || '') + '</div>';
 
   state.lang = prevLang;
   panel.innerHTML = html;
 }
 
+function makeReportId(caseId, startIso) {
+  const d = startIso ? new Date(startIso) : new Date();
+  const pad = function(n) { return String(n).padStart(2, '0'); };
+  const rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return 'SV-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '-' + caseId + '-' + rnd;
+}
+
+// Dades d'identificació de l'informe (en l'idioma actiu de t())
+function reportInfo(r) {
+  const lang = r.lang || state.lang;
+  const start = new Date(r.callStart || r.date);
+  const end = new Date(r.callEnd || r.date);
+  const hm = { hour: '2-digit', minute: '2-digit' };
+  const dur = (r.metrics && r.metrics.duration) || Math.max(0, Math.round((end - start) / 1000));
+  const callTxt = start.toLocaleDateString(lang) + ' · ' + t('fromTo').replace('{a}', start.toLocaleTimeString(lang, hm)).replace('{b}', end.toLocaleTimeString(lang, hm)) + ' (' + fmtTime(dur) + ')';
+  const caseObj = CASES_DB.find(function(x) { return x.id === r.caseId; });
+  const role = r.role || (caseObj && caseObj.role);
+  const cat = r.category || (caseObj && caseObj.category);
+  const catKey = { reclamacions: 'tabRec', atencio: 'tabAte', negociacio: 'tabNeg' }[cat];
+  const rows = [
+    [t('lblStudentFull'), r.student || '—', 'report-student'],
+    [t('lblCallDate'), callTxt],
+    [t('lblCase'), r.caseId + ' · ' + r.title],
+    [t('lblRole'), role === 'transitari' ? t('roleTransTitle') : t('roleComTitle')],
+    [t('lblCategory'), catKey ? t(catKey) : '—'],
+    [t('lblLevel'), t('diffLabels')[r.difficulty]],
+    [t('lblLanguage'), (I18N[lang] || I18N['ca-ES']).langName]
+  ];
+  if (caseObj) rows.push([t('lblObjective'), getLocalizedCase(caseObj, lang).objective]);
+  rows.push([t('lblGenerated'), new Date(r.date).toLocaleString(lang)]);
+  rows.push([t('lblReportId'), r.reportId || '—']);
+  return rows;
+}
+
+function transcriptLines(r) {
+  return (r.transcript || []).map(function(x) {
+    return (typeof x.t === 'number' ? '[' + fmtTime(x.t) + '] ' : '') + (x.role === 'user' ? t('userLbl') : t('aiLbl')) + ': ' + x.content;
+  });
+}
+
 function updateStudentName(v) {
   saveJSON('sim_student_name', v);
+  const cell = document.getElementById('report-student');
+  if (cell) cell.textContent = v || '—';
+  const msg = document.getElementById('pdf-msg');
+  if (msg && v.trim()) msg.textContent = '';
   if (state.lastEval) {
     state.lastEval.student = v;
     const hist = loadJSON('sim_history_v1', []);
@@ -5486,7 +5577,8 @@ function evaluationAsText(r) {
   const d = r.data;
   const lines = [];
   lines.push(t('evalTitle') + ' — ' + r.caseId + ' · ' + r.title);
-  if (r.student) lines.push(t('evalStudent') + ': ' + r.student);
+  reportInfo(r).forEach(function(row) { lines.push(row[0] + ': ' + row[1]); });
+  lines.push('');
   lines.push(t('evalOverall') + ': ' + r.overall.toFixed(1) + '/10 · ' + (t('outcome')[d.outcome] || ''));
   if (d.outcome_comment) lines.push(d.outcome_comment);
   if (d.margin && d.margin.status) lines.push(t('evalMargin') + ': ' + ((t('marginStatus') || {})[d.margin.status] || d.margin.status) + ' — ' + (d.margin.comment || ''));
@@ -5498,7 +5590,7 @@ function evaluationAsText(r) {
   (d.improvements || []).forEach(function(x) { lines.push('  → ' + x); });
   (d.rephrasings || []).forEach(function(x) { if (x && x.original) lines.push('  ' + t('evalYouSaid') + ' «' + x.original + '» → ' + t('evalBetter') + ' «' + x.better + '»'); });
   lines.push('', t('transcriptLbl') + ':');
-  (r.transcript || []).forEach(function(x) { lines.push((x.role === 'user' ? t('userLbl') : t('aiLbl')) + ': ' + x.content); });
+  transcriptLines(r).forEach(function(l) { lines.push(l); });
   state.lang = prevLang;
   return lines.join('\n');
 }
@@ -5521,7 +5613,27 @@ function fallbackCopy(text) {
 }
 
 function printEvaluation() {
+  const r = state.lastEval;
+  if (!r) return;
+  const name = (r.student || '').trim();
+  if (!name) {
+    const prev = state.lang;
+    if (r.lang && I18N[r.lang]) state.lang = r.lang;
+    setText('pdf-msg', '⚠️ ' + t('nameRequired'));
+    state.lang = prev;
+    const inp = document.getElementById('eval-student-input');
+    if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return;
+  }
+  // El títol del document és el nom de fitxer que proposa el navegador en desar com a PDF
+  const clean = function(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, ''); };
+  const day = (r.callStart || r.date).slice(0, 10);
+  const oldTitle = document.title;
+  document.title = 'Avaluacio_' + r.caseId + '_' + clean(name) + '_' + day;
+  const restore = function() { document.title = oldTitle; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
   window.print();
+  setTimeout(restore, 3000);
 }
 
 function saveToHistory(r) {
