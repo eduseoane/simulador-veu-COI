@@ -389,8 +389,6 @@
           <p id="brief-context"></p>
           <h4 id="ui-brief-margin-lbl"></h4>
           <div id="brief-margin"></div>
-          <h4 id="ui-brief-diff-lbl"></h4>
-          <p id="brief-diff-desc" style="color:var(--muted); font-size:0.85rem;"></p>
         </div>
 
         <div style="margin-top:16px;">
@@ -4119,7 +4117,6 @@ function applyI18n() {
   document.getElementById('text-fallback').placeholder = t('placeholderFallback');
   setText('ui-btn-feedback', t('btnFeedback'));
   setText('ui-brief-context-lbl', '🎯 ' + t('lblObjective'));
-  setText('ui-brief-diff-lbl', t('briefDiffLbl'));
   setText('ui-transcript-title', t('transcriptTitle'));
   setText('ui-btn-glossary', t('btnGlossary'));
   setText('ui-lbl-situation', t('lblSituation'));
@@ -4266,7 +4263,6 @@ function loadCaseBriefing(c) {
   const badge = document.getElementById('active-case-badge');
   badge.className = 'badge badge-' + c.difficulty;
   badge.textContent = c.id + ' · ' + t('diffLabels')[c.difficulty];
-  setText('brief-diff-desc', t('diffDesc')[c.difficulty]);
   const loc = getLocalizedCase(c);
   const labels = t('sheetLabels');
 
@@ -5543,6 +5539,7 @@ function reportInfo(r) {
     [t('lblRole'), role === 'transitari' ? t('roleTransTitle') : t('roleComTitle')],
     [t('lblCategory'), catKey ? t(catKey) : '—'],
     [t('lblLevel'), t('diffLabels')[r.difficulty]],
+    [t('briefDiffLbl'), t('diffDesc')[r.difficulty]],
     [t('lblLanguage'), (I18N[lang] || I18N['ca-ES']).langName]
   ];
   if (caseObj) rows.push([t('lblObjective'), getLocalizedCase(caseObj, lang).objective]);
