@@ -238,6 +238,8 @@
     .gl-item { font-size: 0.85rem; padding: 6px 0; border-bottom: 1px dashed var(--border); }
     .gl-item b { color: var(--primary); }
     abbr.gl { text-decoration: underline dotted var(--primary); text-underline-offset: 3px; cursor: help; }
+    details.how-box { margin-top: 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 4px 12px 8px; }
+    details.how-box summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 6px 0; color: var(--primary); }
     .brief-compact .margin-box { font-size: 0.8rem; padding: 6px 8px; }
     .gl-search { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 0.9rem; }
 
@@ -336,6 +338,10 @@
             <div id="prep-objective" class="objective"></div>
             <div class="sec-lbl" id="ui-lbl-margin"></div>
             <div id="prep-margin"></div>
+            <details class="how-box" id="how-box" ontoggle="saveHowState(this.open)">
+              <summary id="ui-how-title"></summary>
+              <ul class="tips-list" id="how-list"></ul>
+            </details>
           </div>
           <div>
             <div class="sec-lbl" id="ui-lbl-sheet"></div>
@@ -531,6 +537,15 @@ const I18N = {
     btnCopy: "Copiar", btnPrint: "Imprimir / PDF", copied: "Copiat!", transcriptLbl: "Transcripció",
     historyTitle: "Historial d'avaluacions (aquest navegador)", historyEmpty: "Encara no hi ha cap avaluació desada.", historyClear: "Esborrar historial",
     codeTitle: "Codi d'accés", codeText: "Escriu el codi d'accés que t'ha donat el teu professor o professora.", codePlaceholder: "Codi d'accés", codeBtn: "Entrar", codeWrong: "Codi incorrecte. Torna-ho a provar.", codeChecking: "Comprovant…",
+    howTitle: "⚙️ Com funciona la trucada", silCounter: "Silencis", timeUpMark: "⏱ S'ha arribat als 10 minuts de trucada",
+    howItems: [
+      "<b>Inici:</b> l'interlocutor truca primer, es presenta i explica el motiu.",
+      "<b>Quan parlar:</b> quan el cercle és verd i diu «Escoltant». El que dius s'envia sol en fer una pausa de {pause} segons, o amb la tecla Espai.",
+      "<b>Silencis:</b> si passes {sil} segons sense parlar, l'interlocutor pregunta si encara hi ets. Al silenci número {maxSil}, penja.",
+      "<b>Evasives:</b> si dones voltes sense concretar, l'interlocutor t'ho retreu. En aquest nivell penja després de {eva} respostes evasives seguides.",
+      "<b>Durada màxima:</b> {min} minuts. En arribar-hi, l'interlocutor tanca la trucada.",
+      "<b>Final:</b> la trucada s'acaba quan arribeu a un acord i l'interlocutor s'acomiada, quan t'acomiades tu, quan l'interlocutor penja (silencis, evasives o temps) o quan prems «Penjar». Després, genera l'avaluació."
+    ],
     btnGlossary: "Glossari", lblSituation: "Situació", lblObjective: "Objectiu", lblMargin: "Marge d'actuació", lblSheet: "Fitxa", lblGlossary: "Glossari del cas", lblTips: "Consells", btnShowTips: "Mostrar consells", hideSheet: "Amagar la fitxa", showSheet: "Mostrar la fitxa",
     lblCan: "Pots oferir", lblApproval: "Amb autorització", lblCannot: "No pots", glossaryTitle: "Glossari de comerç internacional", glossarySearch: "Cerca un terme…",
     marginStatus: { within: "Dins del marge", excess: "Amb excés de concessions", exceeded: "Fora del límit autoritzat" }, evalMargin: "Ús del marge d'actuació", metTips: "Consells consultats", yes: "Sí", no: "No",
@@ -606,6 +621,15 @@ const I18N = {
     btnCopy: "Copiar", btnPrint: "Imprimir / PDF", copied: "¡Copiado!", transcriptLbl: "Transcripción",
     historyTitle: "Historial de evaluaciones (este navegador)", historyEmpty: "Aún no hay ninguna evaluación guardada.", historyClear: "Borrar historial",
     codeTitle: "Código de acceso", codeText: "Escribe el código de acceso que te ha dado tu profesor o profesora.", codePlaceholder: "Código de acceso", codeBtn: "Entrar", codeWrong: "Código incorrecto. Inténtalo de nuevo.", codeChecking: "Comprobando…",
+    howTitle: "⚙️ Cómo funciona la llamada", silCounter: "Silencios", timeUpMark: "⏱ Se han alcanzado los 10 minutos de llamada",
+    howItems: [
+      "<b>Inicio:</b> el interlocutor llama primero, se presenta y explica el motivo.",
+      "<b>Cuándo hablar:</b> cuando el círculo está verde y dice «Escuchando». Lo que dices se envía solo al hacer una pausa de {pause} segundos, o con la tecla Espacio.",
+      "<b>Silencios:</b> si pasas {sil} segundos sin hablar, el interlocutor pregunta si sigues ahí. En el silencio número {maxSil}, cuelga.",
+      "<b>Evasivas:</b> si das rodeos sin concretar, el interlocutor te lo reprocha. En este nivel cuelga después de {eva} respuestas evasivas seguidas.",
+      "<b>Duración máxima:</b> {min} minutos. Al llegar, el interlocutor cierra la llamada.",
+      "<b>Final:</b> la llamada termina cuando llegáis a un acuerdo y el interlocutor se despide, cuando te despides tú, cuando el interlocutor cuelga (silencios, evasivas o tiempo) o cuando pulsas «Colgar». Después, genera la evaluación."
+    ],
     btnGlossary: "Glosario", lblSituation: "Situación", lblObjective: "Objetivo", lblMargin: "Margen de actuación", lblSheet: "Ficha", lblGlossary: "Glosario del caso", lblTips: "Consejos", btnShowTips: "Mostrar consejos", hideSheet: "Ocultar la ficha", showSheet: "Mostrar la ficha",
     lblCan: "Puedes ofrecer", lblApproval: "Con autorización", lblCannot: "No puedes", glossaryTitle: "Glosario de comercio internacional", glossarySearch: "Busca un término…",
     marginStatus: { within: "Dentro del margen", excess: "Con exceso de concesiones", exceeded: "Fuera del límite autorizado" }, evalMargin: "Uso del margen de actuación", metTips: "Consejos consultados", yes: "Sí", no: "No",
@@ -681,6 +705,15 @@ const I18N = {
     btnCopy: "Copy", btnPrint: "Print / PDF", copied: "Copied!", transcriptLbl: "Transcript",
     historyTitle: "Feedback history (this browser)", historyEmpty: "No feedback saved yet.", historyClear: "Clear history",
     codeTitle: "Access code", codeText: "Enter the access code your teacher gave you.", codePlaceholder: "Access code", codeBtn: "Enter", codeWrong: "Wrong code. Please try again.", codeChecking: "Checking…",
+    howTitle: "⚙️ How the call works", silCounter: "Silences", timeUpMark: "⏱ The call has reached 10 minutes",
+    howItems: [
+      "<b>Start:</b> the caller phones first, introduces themselves and explains why they are calling.",
+      "<b>When to speak:</b> when the circle is green and says «Listening». What you say is sent automatically after a {pause}-second pause, or with the Space key.",
+      "<b>Silences:</b> if you say nothing for {sil} seconds, the caller asks if you are still there. On silence number {maxSil}, they hang up.",
+      "<b>Evasive answers:</b> if you go round in circles without being specific, the caller will complain. At this level they hang up after {eva} evasive answers in a row.",
+      "<b>Maximum length:</b> {min} minutes. When it is reached, the caller ends the call.",
+      "<b>End:</b> the call ends when you reach an agreement and the caller says goodbye, when you say goodbye, when the caller hangs up (silences, evasive answers or time) or when you press «Hang up». Then generate your feedback."
+    ],
     btnGlossary: "Glossary", lblSituation: "Situation", lblObjective: "Objective", lblMargin: "Your authority", lblSheet: "Case file", lblGlossary: "Case glossary", lblTips: "Tips", btnShowTips: "Show tips", hideSheet: "Hide case file", showSheet: "Show case file",
     lblCan: "You can offer", lblApproval: "With approval", lblCannot: "You cannot", glossaryTitle: "International trade glossary", glossarySearch: "Search for a term…",
     marginStatus: { within: "Within authority", excess: "Over-conceded", exceeded: "Beyond authorised limit" }, evalMargin: "Use of authority", metTips: "Tips viewed", yes: "Yes", no: "No",
@@ -756,6 +789,15 @@ const I18N = {
     btnCopy: "Copier", btnPrint: "Imprimer / PDF", copied: "Copié !", transcriptLbl: "Transcription",
     historyTitle: "Historique des bilans (ce navigateur)", historyEmpty: "Aucun bilan enregistré.", historyClear: "Effacer l'historique",
     codeTitle: "Code d'accès", codeText: "Saisissez le code d'accès donné par votre enseignant.", codePlaceholder: "Code d'accès", codeBtn: "Entrer", codeWrong: "Code incorrect. Réessayez.", codeChecking: "Vérification…",
+    howTitle: "⚙️ Comment se déroule l'appel", silCounter: "Silences", timeUpMark: "⏱ L'appel a atteint 10 minutes",
+    howItems: [
+      "<b>Début :</b> l'interlocuteur appelle en premier, se présente et explique le motif.",
+      "<b>Quand parler :</b> quand le cercle est vert et indique « À l'écoute ». Ce que vous dites est envoyé seul après une pause de {pause} secondes, ou avec la touche Espace.",
+      "<b>Silences :</b> si vous restez {sil} secondes sans parler, l'interlocuteur demande si vous êtes toujours là. Au silence numéro {maxSil}, il raccroche.",
+      "<b>Réponses évasives :</b> si vous tournez en rond sans être concret, l'interlocuteur vous le reproche. À ce niveau, il raccroche après {eva} réponses évasives de suite.",
+      "<b>Durée maximale :</b> {min} minutes. Une fois atteinte, l'interlocuteur met fin à l'appel.",
+      "<b>Fin :</b> l'appel se termine quand vous trouvez un accord et que l'interlocuteur prend congé, quand vous prenez congé, quand l'interlocuteur raccroche (silences, réponses évasives ou temps) ou quand vous cliquez sur « Raccrocher ». Générez ensuite le bilan."
+    ],
     btnGlossary: "Glossaire", lblSituation: "Situation", lblObjective: "Objectif", lblMargin: "Marge de manœuvre", lblSheet: "Fiche", lblGlossary: "Glossaire du cas", lblTips: "Conseils", btnShowTips: "Afficher les conseils", hideSheet: "Masquer la fiche", showSheet: "Afficher la fiche",
     lblCan: "Vous pouvez offrir", lblApproval: "Avec accord", lblCannot: "Vous ne pouvez pas", glossaryTitle: "Glossaire du commerce international", glossarySearch: "Rechercher un terme…",
     marginStatus: { within: "Dans la marge", excess: "Concessions excessives", exceeded: "Au-delà de la limite autorisée" }, evalMargin: "Usage de la marge de manœuvre", metTips: "Conseils consultés", yes: "Oui", no: "Non",
@@ -4214,6 +4256,7 @@ function loadCaseBriefing(c) {
     return '<tr><th>' + escapeHtml(labels[row[0]] || row[0]) + '</th><td>' + withGlossary(sheetValue(row), c.terms) + '</td></tr>';
   }).join('');
   renderTips(c, loc);
+  renderHowItWorks(c);
   document.getElementById('prep-gl-list').innerHTML = c.terms.map(function(id) {
     const e = glossaryEntry(id);
     return e ? '<div class="gl-item"><b>' + escapeHtml(e.term) + '</b><br>' + escapeHtml(e.def) + '</div>' : '';
@@ -4224,6 +4267,27 @@ function loadCaseBriefing(c) {
   setText('brief-title', loc.title);
   document.getElementById('brief-context').innerHTML = withGlossary(loc.objective, c.terms);
   document.getElementById('brief-margin').innerHTML = marginHtml(loc, c.terms);
+}
+
+function renderHowItWorks(c) {
+  const vals = {
+    pause: (settings.pauseMs / 1000).toLocaleString(state.lang, { maximumFractionDigits: 1 }),
+    sil: settings.silenceSec,
+    maxSil: c.difficulty === 'avancat' ? 2 : 3,
+    eva: EVASIONS_BY_LEVEL[c.difficulty],
+    min: Math.round(CALL_MAX_SECONDS / 60)
+  };
+  setText('ui-how-title', t('howTitle'));
+  document.getElementById('how-list').innerHTML = t('howItems').map(function(item) {
+    return '<li>' + item.replace(/\{(\w+)\}/g, function(m, k) { return vals[k] !== undefined ? escapeHtml(String(vals[k])) : m; }) + '</li>';
+  }).join('');
+  let closed = false;
+  try { closed = localStorage.getItem('sim_how_closed') === '1'; } catch (e) {}
+  document.getElementById('how-box').open = !closed;
+}
+
+function saveHowState(isOpen) {
+  try { localStorage.setItem('sim_how_closed', isOpen ? '0' : '1'); } catch (e) {}
 }
 
 function renderTips(c, loc) {
@@ -4309,9 +4373,12 @@ const PROMPTS = {
       "- Quan el tema quedi resolt o acordat, o si després de diversos intents la conversa no avança, acomiada't breument i afegeix al final exactament el codi [END_CALL]. No facis servir aquest codi en cap altra situació."
     ],
     start: "[INICI DE TRUCADA: Acabes de trucar per telèfon. Saluda breument, identifica't amb un nom i la teva empresa i planteja el motiu de la trucada de manera natural.]",
-    silence: function(n) {
-      return n >= 3
-        ? "[SILENCI: L'alumne continua sense respondre per tercera vegada. Digues breument que sembla que s'ha tallat la línia i que tornaràs a trucar més tard, i acaba amb [END_CALL].]"
+    evasion: {"basic": "Ets pacient: si l'alumne dona voltes, l'ajudes amb una pregunta concreta. Només si respon de manera evasiva o repeteix el mateix 4 vegades seguides, li dius educadament que ja en parlareu més endavant i penges amb [END_CALL].", "mitja": "Si l'alumne respon de manera evasiva o repeteix el mateix 3 vegades seguides sense concretar, li dius que així no avanceu, t'acomiades i penges amb [END_CALL].", "avancat": "Tens molt poca paciència: si l'alumne respon de manera evasiva o repeteix el mateix 2 vegades seguides sense concretar, li dius que parlaràs amb el seu superior o amb un altre proveïdor, t'acomiades secament i penges amb [END_CALL]."},
+    goodbye: "- Si l'alumne s'acomiada o vol acabar la trucada, acomiada't tu també amb el to del teu personatge (satisfet, molest o advertint que tornaràs a trucar) i acaba amb [END_CALL].",
+    timeUp: "[TEMPS ESGOTAT: La trucada ja dura 10 minuts. Digues amb naturalitat que has d'entrar a una reunió, resumeix en una frase on heu quedat i acaba amb [END_CALL].]",
+    silence: function(n, max) {
+      return n >= max
+        ? "[SILENCI: L'alumne continua sense respondre una altra vegada. Digues breument que sembla que s'ha tallat la línia i que tornaràs a trucar més tard, i acaba amb [END_CALL].]"
         : "[SILENCI: L'alumne porta uns segons sense respondre. Pregunta de manera breu i natural si continua a l'altra banda o si t'escolta.]";
     }
   },
@@ -4341,9 +4408,12 @@ const PROMPTS = {
       "- Cuando el tema quede resuelto o acordado, o si tras varios intentos la conversación no avanza, despídete brevemente y añade al final exactamente el código [END_CALL]. No uses este código en ninguna otra situación."
     ],
     start: "[INICIO DE LLAMADA: Acabas de llamar por teléfono. Saluda brevemente, identifícate con un nombre y tu empresa y plantea el motivo de la llamada de manera natural.]",
-    silence: function(n) {
-      return n >= 3
-        ? "[SILENCIO: El alumno sigue sin responder por tercera vez. Di brevemente que parece que se ha cortado la línea y que volverás a llamar más tarde, y termina con [END_CALL].]"
+    evasion: {"basic": "Eres paciente: si el alumno da rodeos, le ayudas con una pregunta concreta. Solo si responde de forma evasiva o repite lo mismo 4 veces seguidas, le dices educadamente que ya lo hablaréis más adelante y cuelgas con [END_CALL].", "mitja": "Si el alumno responde de forma evasiva o repite lo mismo 3 veces seguidas sin concretar, le dices que así no avanzáis, te despides y cuelgas con [END_CALL].", "avancat": "Tienes muy poca paciencia: si el alumno responde de forma evasiva o repite lo mismo 2 veces seguidas sin concretar, le dices que hablarás con su superior o con otro proveedor, te despides secamente y cuelgas con [END_CALL]."},
+    goodbye: "- Si el alumno se despide o quiere terminar la llamada, despídete tú también con el tono de tu personaje (satisfecho, molesto o advirtiendo que volverás a llamar) y termina con [END_CALL].",
+    timeUp: "[TIEMPO AGOTADO: La llamada ya dura 10 minutos. Di con naturalidad que tienes que entrar en una reunión, resume en una frase dónde habéis quedado y termina con [END_CALL].]",
+    silence: function(n, max) {
+      return n >= max
+        ? "[SILENCIO: El alumno sigue sin responder otra vez. Di brevemente que parece que se ha cortado la línea y que volverás a llamar más tarde, y termina con [END_CALL].]"
         : "[SILENCIO: El alumno lleva unos segundos sin responder. Pregunta de manera breve y natural si sigue al otro lado o si te escucha.]";
     }
   },
@@ -4373,9 +4443,12 @@ const PROMPTS = {
       "- When the issue is solved or agreed, or if after several attempts the conversation is going nowhere, say a brief goodbye and add exactly the code [END_CALL] at the end. Never use this code in any other situation."
     ],
     start: "[CALL START: You have just phoned. Greet briefly, give your name and company, and state the reason for your call naturally.]",
-    silence: function(n) {
-      return n >= 3
-        ? "[SILENCE: The student has failed to answer for the third time. Briefly say the line seems to have dropped and you will call back later, and finish with [END_CALL].]"
+    evasion: {"basic": "You are patient: if the student goes round in circles, help with a specific question. Only if they answer evasively or repeat themselves 4 times in a row, politely say you will talk about it later and hang up with [END_CALL].", "mitja": "If the student answers evasively or repeats the same thing 3 times in a row without being specific, tell them this is going nowhere, say goodbye and hang up with [END_CALL].", "avancat": "You have very little patience: if the student answers evasively or repeats the same thing 2 times in a row without being specific, say you will speak to their manager or another supplier, say a curt goodbye and hang up with [END_CALL]."},
+    goodbye: "- If the student says goodbye or wants to end the call, say goodbye too in your character's tone (satisfied, annoyed or warning that you will call back) and finish with [END_CALL].",
+    timeUp: "[TIME UP: The call has lasted 10 minutes. Say naturally that you have to go into a meeting, sum up in one sentence where you have got to, and finish with [END_CALL].]",
+    silence: function(n, max) {
+      return n >= max
+        ? "[SILENCE: The student has failed to answer again. Briefly say the line seems to have dropped and you will call back later, and finish with [END_CALL].]"
         : "[SILENCE: The student has not answered for a few seconds. Ask briefly and naturally if they are still there or can hear you.]";
     }
   },
@@ -4405,9 +4478,12 @@ const PROMPTS = {
       "- Quand le problème est résolu ou qu'un accord est trouvé, ou si après plusieurs tentatives la conversation n'avance pas, prenez congé brièvement et ajoutez exactement le code [END_CALL] à la fin. N'utilisez jamais ce code dans un autre cas."
     ],
     start: "[DÉBUT D'APPEL : Vous venez d'appeler. Saluez brièvement, donnez votre nom et votre entreprise, et exposez le motif de votre appel naturellement.]",
-    silence: function(n) {
-      return n >= 3
-        ? "[SILENCE : L'apprenant ne répond toujours pas, pour la troisième fois. Dites brièvement que la ligne semble coupée et que vous rappellerez plus tard, puis terminez par [END_CALL].]"
+    evasion: {"basic": "Vous êtes patient : si l'apprenant tourne en rond, aidez-le par une question précise. Seulement s'il répond de façon évasive ou se répète 4 fois de suite, dites poliment que vous en reparlerez plus tard et raccrochez avec [END_CALL].", "mitja": "Si l'apprenant répond de façon évasive ou répète la même chose 3 fois de suite sans être concret, dites-lui que cela n'avance pas, prenez congé et raccrochez avec [END_CALL].", "avancat": "Vous avez très peu de patience : si l'apprenant répond de façon évasive ou répète la même chose 2 fois de suite sans être concret, dites que vous parlerez à son supérieur ou à un autre fournisseur, prenez congé sèchement et raccrochez avec [END_CALL]."},
+    goodbye: "- Si l'apprenant prend congé ou veut terminer l'appel, prenez congé vous aussi dans le ton de votre personnage (satisfait, agacé ou en prévenant que vous rappellerez) et terminez par [END_CALL].",
+    timeUp: "[TEMPS ÉCOULÉ : L'appel dure déjà 10 minutes. Dites naturellement que vous devez entrer en réunion, résumez en une phrase où vous en êtes et terminez par [END_CALL].]",
+    silence: function(n, max) {
+      return n >= max
+        ? "[SILENCE : L'apprenant ne répond toujours pas, une fois de plus. Dites brièvement que la ligne semble coupée et que vous rappellerez plus tard, puis terminez par [END_CALL].]"
         : "[SILENCE : L'apprenant ne répond plus depuis quelques secondes. Demandez brièvement et naturellement s'il est toujours là ou s'il vous entend.]";
     }
   }
@@ -4415,10 +4491,16 @@ const PROMPTS = {
 
 function P() { return PROMPTS[state.lang] || PROMPTS['ca-ES']; }
 
+// Regles de la trucada (també es mostren a l'alumne a «Com funciona la trucada»)
+const CALL_MAX_SECONDS = 600;
+const EVASIONS_BY_LEVEL = { basic: 4, mitja: 3, avancat: 2 };
+function maxSilences() { return state.activeCase && state.activeCase.difficulty === 'avancat' ? 2 : 3; }
+
 function buildSystemPrompt(c) {
   const p = P();
   const loc = getLocalizedCase(c);
-  return [p.intro, p.lang, p.character + c.brief + (state.lang !== 'ca-ES' ? ' ' + p.briefNote : ''), p.levels[c.difficulty]].concat(p.rules).join('\n');
+  return [p.intro, p.lang, p.character + c.brief + (state.lang !== 'ca-ES' ? ' ' + p.briefNote : ''), p.levels[c.difficulty] + ' ' + p.evasion[c.difficulty]]
+    .concat(p.rules).concat([p.goodbye]).join('\n');
 }
 
 // ============================================================================
@@ -4711,9 +4793,17 @@ function beginCallSession() {
   document.getElementById('btn-feedback').disabled = true;
 
   clearInterval(state.timerInterval);
+  state.timeUp = false;
+  state.forceEnd = false;
+  setText('call-timer', fmtTime(0) + ' / ' + fmtTime(CALL_MAX_SECONDS));
   state.timerInterval = setInterval(function() {
     state.callSeconds++;
-    setText('call-timer', fmtTime(state.callSeconds));
+    setText('call-timer', fmtTime(state.callSeconds) + ' / ' + fmtTime(CALL_MAX_SECONDS));
+    if (state.callSeconds >= CALL_MAX_SECONDS && !state.timeUp) {
+      state.timeUp = true;
+      // Si l'interlocutor parla o pensa, esperem el torn de l'alumne
+      if (!state.isThinking && !state.isSpeaking) triggerTimeUp();
+    }
   }, 1000);
 
   pushTrigger(P().start);
@@ -4806,7 +4896,7 @@ function sendToAI() {
       state.isThinking = false;
       if (!state.callActive) return;
       const raw = String(reply || '');
-      const wantsEnd = /\[\s*END[_ ]?CALL\s*\]/i.test(raw);
+      const wantsEnd = /\[\s*END[_ ]?CALL\s*\]/i.test(raw) || state.forceEnd;
       const clean = cleanReply(raw.replace(END_TOKEN_RE, ''));
       if (clean) {
         state.messages.push({ role: 'assistant', content: clean });
@@ -4829,8 +4919,18 @@ function sendToAI() {
     });
 }
 
+function triggerTimeUp() {
+  if (!state.callActive || state.forceEnd) return;
+  state.forceEnd = true;
+  clearSilenceTimer();
+  stopListening();
+  appendMessage('system', t('timeUpMark'));
+  pushTrigger(P().timeUp);
+}
+
 function startListeningWithSilenceTimer() {
   if (!state.callActive) return;
+  if (state.timeUp && !state.forceEnd) { triggerTimeUp(); return; }
   state.finalText = '';
   state.interimText = '';
   setCallVisualState('listening');
@@ -4839,18 +4939,19 @@ function startListeningWithSilenceTimer() {
 
   clearSilenceTimer();
   state.silenceRemaining = settings.silenceSec;
-  setText('silence-indicator', '⏱ ' + state.silenceRemaining + 's');
+  const silInfo = function() { return '⏱ ' + state.silenceRemaining + 's · ' + t('silCounter') + ' ' + state.silenceCount + '/' + maxSilences(); };
+  setText('silence-indicator', silInfo());
   state.silenceInterval = setInterval(function() {
     if (!state.callActive || state.isSpeaking || state.isThinking) { clearSilenceTimer(); return; }
     state.silenceRemaining--;
-    setText('silence-indicator', '⏱ ' + state.silenceRemaining + 's');
+    setText('silence-indicator', silInfo());
     if (state.silenceRemaining <= 0) {
       clearSilenceTimer();
       if (state.finalText || state.interimText) { flushInterimNow(); return; }
       state.silenceCount++;
       stopListening();
       appendMessage('system', t('silenceMark'));
-      pushTrigger(P().silence(state.silenceCount));
+      pushTrigger(P().silence(state.silenceCount, maxSilences()));
     }
   }, 1000);
 }
@@ -5003,6 +5104,7 @@ function showSettingsTab(tab) {
 function setSetting(key, value) {
   settings[key] = value;
   saveJSON('sim_settings_v1', settings);
+  if (state.activeCase && (key === 'pauseMs' || key === 'silenceSec')) renderHowItWorks(state.activeCase);
 }
 
 function fillVoiceSelect(sel) {
