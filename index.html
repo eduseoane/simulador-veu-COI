@@ -249,6 +249,8 @@
     .pdf-msg { color: var(--danger); font-size: 0.88rem; font-weight: 600; width: 100%; }
     .pdf-hint { color: var(--muted); font-size: 0.8rem; width: 100%; }
     .print-only { display: none; }
+    .locked-note { color: var(--muted); font-size: 0.8rem; margin-top: 6px; }
+    .sys-row th, .sys-row td { background: #f5f8ff; }
     .report-footer { margin-top: 16px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
     @media print {
       @page { margin: 14mm; }
@@ -389,6 +391,7 @@
           <p id="brief-context"></p>
           <h4 id="ui-brief-margin-lbl"></h4>
           <div id="brief-margin"></div>
+          <div id="sys-wrap" style="margin-top:12px;"></div>
         </div>
 
         <div style="margin-top:16px;">
@@ -555,6 +558,11 @@ const I18N = {
       "<b>Durada màxima:</b> {min} minuts. En arribar-hi, l'interlocutor tanca la trucada.",
       "<b>Final:</b> la trucada s'acaba quan arribeu a un acord i l'interlocutor s'acomiada, quan t'acomiades tu, quan l'interlocutor penja (silencis, evasives o temps) o quan prems «Penjar». Després, genera l'avaluació."
     ],
+    btnSystem: "Consultar el sistema", systemTitle: "Dades del sistema", systemHintBefore: "🔒 Disponible quan comenci la trucada.", systemHintCall: "Com quan dius «un moment, que ho comprovo»: queda registrat a l'informe.",
+    glossaryLocked: "El glossari del cas es mostra quan comença la trucada. Mentrestant, pots fer servir el botó 📖 Glossari de la capçalera.", tipsLocked: "Els consells es poden consultar quan comença la trucada.",
+    howSystem: "<b>Dades del sistema:</b> no sabràs el motiu exacte de la trucada fins que parlis amb l'interlocutor. Durant la trucada, el botó «📂 Consultar el sistema» et mostra les dades internes del cas. Queda registrat a l'informe.",
+    howTipsCall: "<b>Consells:</b> s'obren quan comença la trucada, igual que el glossari del cas. Si els consultes, queda registrat a l'informe.", howTipsClick: "<b>Consells:</b> estan amagats. Si els consultes, queda registrat a l'informe.",
+    lblRealTopic: "Tema del cas", lblSuccess: "Criteri d'èxit", metSystem: "Consulta al sistema", whenBefore: "abans de la trucada", whenAfter: "després de penjar",
     btnPdf: "Descarregar PDF", nameRequired: "Escriu el teu nom i cognoms abans de descarregar el PDF.", pdfHint: "Al quadre que s'obrirà, tria «Desa com a PDF» com a destinació i desa el fitxer.",
     lblStudentFull: "Alumne/a", lblCallDate: "Trucada", lblCase: "Cas", lblRole: "Tipus d'empresa", lblCategory: "Tipus de trucada", lblLevel: "Nivell", lblLanguage: "Idioma", lblReportId: "ID de l'informe", lblGenerated: "Avaluació generada", lblCaseMargin: "Marge d'actuació del cas", metInterruptions: "Interrupcions", fromTo: "de {a} a {b}",
     reportFooter: "Informe generat pel Simulador de Veu IA · Institut Poblenou. L'avaluació la genera la IA, és orientativa i la revisa el professorat.",
@@ -642,6 +650,11 @@ const I18N = {
       "<b>Duración máxima:</b> {min} minutos. Al llegar, el interlocutor cierra la llamada.",
       "<b>Final:</b> la llamada termina cuando llegáis a un acuerdo y el interlocutor se despide, cuando te despides tú, cuando el interlocutor cuelga (silencios, evasivas o tiempo) o cuando pulsas «Colgar». Después, genera la evaluación."
     ],
+    btnSystem: "Consultar el sistema", systemTitle: "Datos del sistema", systemHintBefore: "🔒 Disponible cuando empiece la llamada.", systemHintCall: "Como cuando dices «un momento, que lo compruebo»: queda registrado en el informe.",
+    glossaryLocked: "El glosario del caso se muestra cuando empieza la llamada. Mientras tanto, puedes usar el botón 📖 Glosario de la cabecera.", tipsLocked: "Los consejos se pueden consultar cuando empieza la llamada.",
+    howSystem: "<b>Datos del sistema:</b> no sabrás el motivo exacto de la llamada hasta que hables con el interlocutor. Durante la llamada, el botón «📂 Consultar el sistema» te muestra los datos internos del caso. Queda registrado en el informe.",
+    howTipsCall: "<b>Consejos:</b> se abren cuando empieza la llamada, igual que el glosario del caso. Si los consultas, queda registrado en el informe.", howTipsClick: "<b>Consejos:</b> están ocultos. Si los consultas, queda registrado en el informe.",
+    lblRealTopic: "Tema del caso", lblSuccess: "Criterio de éxito", metSystem: "Consulta al sistema", whenBefore: "antes de la llamada", whenAfter: "después de colgar",
     btnPdf: "Descargar PDF", nameRequired: "Escribe tu nombre y apellidos antes de descargar el PDF.", pdfHint: "En el cuadro que se abrirá, elige «Guardar como PDF» como destino y guarda el archivo.",
     lblStudentFull: "Alumno/a", lblCallDate: "Llamada", lblCase: "Caso", lblRole: "Tipo de empresa", lblCategory: "Tipo de llamada", lblLevel: "Nivel", lblLanguage: "Idioma", lblReportId: "ID del informe", lblGenerated: "Evaluación generada", lblCaseMargin: "Margen de actuación del caso", metInterruptions: "Interrupciones", fromTo: "de {a} a {b}",
     reportFooter: "Informe generado por el Simulador de Voz IA · Institut Poblenou. La evaluación la genera la IA, es orientativa y la revisa el profesorado.",
@@ -729,6 +742,11 @@ const I18N = {
       "<b>Maximum length:</b> {min} minutes. When it is reached, the caller ends the call.",
       "<b>End:</b> the call ends when you reach an agreement and the caller says goodbye, when you say goodbye, when the caller hangs up (silences, evasive answers or time) or when you press «Hang up». Then generate your feedback."
     ],
+    btnSystem: "Check the system", systemTitle: "System data", systemHintBefore: "🔒 Available once the call starts.", systemHintCall: "Like saying «one moment, let me check»: it is recorded in the report.",
+    glossaryLocked: "The case glossary appears once the call starts. Meanwhile, you can use the 📖 Glossary button in the header.", tipsLocked: "Tips can be viewed once the call starts.",
+    howSystem: "<b>System data:</b> you will not know exactly why they are calling until you talk to them. During the call, the «📂 Check the system» button shows the case's internal data. This is recorded in the report.",
+    howTipsCall: "<b>Tips:</b> they open once the call starts, like the case glossary. If you view them, this is recorded in the report.", howTipsClick: "<b>Tips:</b> they are hidden. If you view them, this is recorded in the report.",
+    lblRealTopic: "Case topic", lblSuccess: "Success criterion", metSystem: "System checked", whenBefore: "before the call", whenAfter: "after hanging up",
     btnPdf: "Download PDF", nameRequired: "Enter your full name before downloading the PDF.", pdfHint: "In the dialog that opens, choose «Save as PDF» as the destination and save the file.",
     lblStudentFull: "Student", lblCallDate: "Call", lblCase: "Case", lblRole: "Company type", lblCategory: "Call type", lblLevel: "Level", lblLanguage: "Language", lblReportId: "Report ID", lblGenerated: "Feedback generated", lblCaseMargin: "Authority in this case", metInterruptions: "Interruptions", fromTo: "from {a} to {b}",
     reportFooter: "Report generated by the AI Voice Simulator · Institut Poblenou. The feedback is AI-generated, indicative and reviewed by the teacher.",
@@ -816,6 +834,11 @@ const I18N = {
       "<b>Durée maximale :</b> {min} minutes. Une fois atteinte, l'interlocuteur met fin à l'appel.",
       "<b>Fin :</b> l'appel se termine quand vous trouvez un accord et que l'interlocuteur prend congé, quand vous prenez congé, quand l'interlocuteur raccroche (silences, réponses évasives ou temps) ou quand vous cliquez sur « Raccrocher ». Générez ensuite le bilan."
     ],
+    btnSystem: "Consulter le système", systemTitle: "Données du système", systemHintBefore: "🔒 Disponible dès le début de l'appel.", systemHintCall: "Comme quand on dit « un instant, je vérifie » : c'est enregistré dans le rapport.",
+    glossaryLocked: "Le glossaire du cas s'affiche dès le début de l'appel. En attendant, vous pouvez utiliser le bouton 📖 Glossaire de l'en-tête.", tipsLocked: "Les conseils sont consultables dès le début de l'appel.",
+    howSystem: "<b>Données du système :</b> vous ne connaîtrez le motif exact de l'appel qu'en parlant avec l'interlocuteur. Pendant l'appel, le bouton « 📂 Consulter le système » affiche les données internes du cas. C'est enregistré dans le rapport.",
+    howTipsCall: "<b>Conseils :</b> ils s'ouvrent au début de l'appel, comme le glossaire du cas. Si vous les consultez, c'est enregistré dans le rapport.", howTipsClick: "<b>Conseils :</b> ils sont masqués. Si vous les consultez, c'est enregistré dans le rapport.",
+    lblRealTopic: "Sujet du cas", lblSuccess: "Critère de réussite", metSystem: "Système consulté", whenBefore: "avant l'appel", whenAfter: "après avoir raccroché",
     btnPdf: "Télécharger le PDF", nameRequired: "Saisissez vos nom et prénom avant de télécharger le PDF.", pdfHint: "Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF » comme destination et enregistrez le fichier.",
     lblStudentFull: "Apprenant·e", lblCallDate: "Appel", lblCase: "Cas", lblRole: "Type d'entreprise", lblCategory: "Type d'appel", lblLevel: "Niveau", lblLanguage: "Langue", lblReportId: "ID du rapport", lblGenerated: "Bilan généré", lblCaseMargin: "Marge de manœuvre du cas", metInterruptions: "Interruptions", fromTo: "de {a} à {b}",
     reportFooter: "Rapport généré par le Simulateur Vocal IA · Institut Poblenou. Le bilan est généré par l'IA, indicatif et relu par l'enseignant.",
@@ -3789,6 +3812,818 @@ const CASES_C_N = [
   }
 ];
 
+// Retallada progressiva d'ajudes · TRANSITARI
+// show: files de la fitxa visibles abans de la trucada (la resta, a «Consultar el sistema»)
+// [títol, situació, objectiu, pots oferir, amb autorització, no pots]
+const OVERLAY_T = {
+  "T-R04": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada d'una importadora tèxtil de Mataró",
+      "Ets operatiu marítim d'importació a TransMed Logistics. Et truca Laura Bosch, directora d'operacions de Teixits Moda Rius, que té un contenidor en camí des de Xangai amb vosaltres.",
+      "Entendre què li preocupa, donar-li informació exacta i proposar un pla realista sense assumir responsabilitats que no són vostres.",
+      "Informar de l'estat real de l'enviament, proposar gestions per guanyar temps a destinació (com el despatx anticipat o l'entrega prioritària) i fer-ne un seguiment diari.",
+      "Amb autorització del cap d'operacions: assumir fins a 90 € de costos extraordinaris de transport.",
+      "Prometre compensacions que depenen de la naviliera, garantir dates que no controles ni oferir serveis extra sense que el client els pagui."],
+    es: ["Llamada de una importadora textil de Mataró",
+      "Eres operativo marítimo de importación en TransMed Logistics. Te llama Laura Bosch, directora de operaciones de Teixits Moda Rius, que tiene un contenedor en camino desde Shanghái con vosotros.",
+      "Entender qué le preocupa, darle información exacta y proponer un plan realista sin asumir responsabilidades que no son vuestras.",
+      "Informar del estado real del envío, proponer gestiones para ganar tiempo en destino (como el despacho anticipado o la entrega prioritaria) y hacer un seguimiento diario.",
+      "Con autorización del jefe de operaciones: asumir hasta 90 € de costes extraordinarios de transporte.",
+      "Prometer compensaciones que dependen de la naviera, garantizar fechas que no controlas ni ofrecer servicios extra sin que el cliente los pague."],
+    en: ["Call from a textile importer in Mataró",
+      "You are an ocean import operator at TransMed Logistics. Laura Bosch, operations director at Teixits Moda Rius, is calling you. She has a container on its way from Shanghai with you.",
+      "Find out what is worrying her, give her accurate information and propose a realistic plan without taking on liability that is not yours.",
+      "Report the real status of the shipment, propose actions to save time at destination (such as pre-clearance or priority delivery) and give daily follow-up.",
+      "With the operations manager's approval: cover up to €90 of extra transport costs.",
+      "Promise compensation that depends on the shipping line, guarantee dates you do not control or offer extra services without the customer paying for them."],
+    fr: ["Appel d'une importatrice textile de Mataró",
+      "Vous êtes opérateur·rice import maritime chez TransMed Logistics. Laura Bosch, directrice des opérations de Teixits Moda Rius, vous appelle. Elle a un conteneur en route depuis Shanghai avec vous.",
+      "Comprendre ce qui l'inquiète, lui donner des informations exactes et proposer un plan réaliste sans assumer de responsabilités qui ne sont pas les vôtres.",
+      "Informer de l'état réel de l'envoi, proposer des actions pour gagner du temps à destination (comme le dédouanement anticipé ou la livraison prioritaire) et assurer un suivi quotidien.",
+      "Avec l'accord du responsable des opérations : prendre en charge jusqu'à 90 € de frais de transport supplémentaires.",
+      "Promettre des compensations qui dépendent de la compagnie maritime, garantir des dates que vous ne maîtrisez pas ou offrir des services supplémentaires sans que le client les paie."] },
+
+  "T-R05": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada d'una clienta de grupatge marítim de Sabadell",
+      "Ets tècnic de sinistres a TransMed Logistics. Et truca Rosa Vidal, gerent de Casa i Llar Decor, que ahir va rebre un grupatge marítim procedent de l'Índia.",
+      "Escoltar la clienta, explicar-li amb claredat el procediment que correspon i acordar els passos següents sense comprometre res que no depengui de tu.",
+      "Obrir expedients de reclamació, presentar-los davant de grupatgistes i navilieres, organitzar peritatges i explicar quina documentació cal.",
+      "Amb autorització del cap de sinistres: assumir el cost d'un peritatge (fins a 150 €).",
+      "Prometre indemnitzacions, acceptar responsabilitats abans d'un peritatge ni pagar directament mercaderia."],
+    es: ["Llamada de una clienta de grupaje marítimo de Sabadell",
+      "Eres técnico de siniestros en TransMed Logistics. Te llama Rosa Vidal, gerente de Casa i Llar Decor, que ayer recibió un grupaje marítimo procedente de la India.",
+      "Escuchar a la clienta, explicarle con claridad el procedimiento que corresponde y acordar los pasos siguientes sin comprometer nada que no dependa de ti.",
+      "Abrir expedientes de reclamación, presentarlos ante grupajistas y navieras, organizar peritajes y explicar qué documentación hace falta.",
+      "Con autorización del jefe de siniestros: asumir el coste de un peritaje (hasta 150 €).",
+      "Prometer indemnizaciones, aceptar responsabilidades antes de un peritaje ni pagar directamente mercancía."],
+    en: ["Call from a groupage customer in Sabadell",
+      "You are a claims officer at TransMed Logistics. Rosa Vidal, manager of Casa i Llar Decor, is calling you. Yesterday she received an ocean groupage shipment from India.",
+      "Listen to the customer, explain clearly the procedure that applies and agree on the next steps without committing to anything that does not depend on you.",
+      "Open claim files, lodge them with consolidators and shipping lines, arrange surveys and explain which documents are needed.",
+      "With the claims manager's approval: cover the cost of a survey (up to €150).",
+      "Promise compensation, accept liability before a survey or pay for goods directly."],
+    fr: ["Appel d'une cliente de groupage maritime de Sabadell",
+      "Vous êtes chargé·e de sinistres chez TransMed Logistics. Rosa Vidal, gérante de Casa i Llar Decor, vous appelle. Hier, elle a reçu un groupage maritime en provenance d'Inde.",
+      "Écouter la cliente, lui expliquer clairement la procédure applicable et convenir des étapes suivantes sans engager ce qui ne dépend pas de vous.",
+      "Ouvrir des dossiers de réclamation, les présenter aux groupeurs et aux compagnies maritimes, organiser des expertises et expliquer les documents nécessaires.",
+      "Avec l'accord du responsable sinistres : prendre en charge le coût d'une expertise (jusqu'à 150 €).",
+      "Promettre des indemnisations, accepter une responsabilité avant une expertise ou payer directement la marchandise."] },
+
+  "T-R06": { show: ["client", "contact", "shipment", "offer"],
+    ca: ["Trucada de la directora financera d'un client de Cornellà",
+      "Ets key account a TransMed Logistics. Et truca Núria Ferrer, directora financera de Ferreteria Industrial Llobregat, per una importació de Xangai que us van contractar.",
+      "Entendre la consulta, comprovar les dades abans de respondre i tancar una solució concreta i justificada.",
+      "Revisar factures amb el client, emetre abonaments per errors vostres i enviar els justificants dels càrrecs de tercers.",
+      "Amb autorització del cap financer: abonar conceptes correctes però no inclosos a la cotització, fins a 50 €.",
+      "Anul·lar factures senceres ni abonar serveis prestats i cotitzats."],
+    es: ["Llamada de la directora financiera de un cliente de Cornellà",
+      "Eres key account en TransMed Logistics. Te llama Núria Ferrer, directora financiera de Ferreteria Industrial Llobregat, por una importación de Shanghái que os contrataron.",
+      "Entender la consulta, comprobar los datos antes de responder y cerrar una solución concreta y justificada.",
+      "Revisar facturas con el cliente, emitir abonos por errores vuestros y enviar los justificantes de los cargos de terceros.",
+      "Con autorización del jefe financiero: abonar conceptos correctos pero no incluidos en la cotización, hasta 50 €.",
+      "Anular facturas enteras ni abonar servicios prestados y cotizados."],
+    en: ["Call from the finance director of a customer in Cornellà",
+      "You are a key account manager at TransMed Logistics. Núria Ferrer, finance director at Ferreteria Industrial Llobregat, is calling you about an import from Shanghai that they booked with you.",
+      "Understand the query, check the data before answering and close a concrete, justified solution.",
+      "Go through invoices with the customer, issue credit notes for your own errors and send supporting documents for third-party charges.",
+      "With the finance manager's approval: credit charges that are correct but were not included in the quotation, up to €50.",
+      "Cancel whole invoices or credit services that were provided and quoted."],
+    fr: ["Appel de la directrice financière d'un client de Cornellà",
+      "Vous êtes key account chez TransMed Logistics. Núria Ferrer, directrice financière de Ferreteria Industrial Llobregat, vous appelle au sujet d'une importation depuis Shanghai qu'ils vous ont confiée.",
+      "Comprendre la demande, vérifier les données avant de répondre et conclure une solution concrète et justifiée.",
+      "Revoir les factures avec le client, émettre des avoirs pour vos propres erreurs et envoyer les justificatifs des frais de tiers.",
+      "Avec l'accord du responsable financier : rembourser des frais corrects mais non inclus dans la cotation, jusqu'à 50 €.",
+      "Annuler des factures entières ou rembourser des services fournis et cotés."] },
+
+  "T-R07": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada urgent del cap de producció d'un client de Vic",
+      "Ets operatiu aeri a TransMed Logistics. Et truca Pere Camps, cap de producció de Recanvis Industrials Vic, per un enviament aeri de recanvis a Frankfurt.",
+      "Entendre la urgència, donar informació clara i proposar un pla d'acció, acordant qui assumeix cada cost.",
+      "Obrir i seguir expedients de cerca amb l'aerolínia, donar actualitzacions periòdiques i reservar espai en vols si el client ho necessita.",
+      "Amb autorització del cap d'aeri: assumir fins a 340 € d'un enviament urgent com a gest comercial.",
+      "Prometre resultats que depenen de l'aerolínia, acceptar costos de producció del client ni pagar serveis especials com el missatger a bord (OBC)."],
+    es: ["Llamada urgente del jefe de producción de un cliente de Vic",
+      "Eres operativo aéreo en TransMed Logistics. Te llama Pere Camps, jefe de producción de Recanvis Industrials Vic, por un envío aéreo de recambios a Fráncfort.",
+      "Entender la urgencia, dar información clara y proponer un plan de acción, acordando quién asume cada coste.",
+      "Abrir y seguir expedientes de búsqueda con la aerolínea, dar actualizaciones periódicas y reservar espacio en vuelos si el cliente lo necesita.",
+      "Con autorización del jefe de aéreo: asumir hasta 340 € de un envío urgente como gesto comercial.",
+      "Prometer resultados que dependen de la aerolínea, aceptar costes de producción del cliente ni pagar servicios especiales como el mensajero a bordo (OBC)."],
+    en: ["Urgent call from a production manager in Vic",
+      "You are an air freight operator at TransMed Logistics. Pere Camps, production manager at Recanvis Industrials Vic, is calling you about an air shipment of spare parts to Frankfurt.",
+      "Understand the urgency, give clear information and propose an action plan, agreeing who pays for each cost.",
+      "Open and follow up trace requests with the airline, give regular updates and book space on flights if the customer needs it.",
+      "With the air freight manager's approval: cover up to €340 of an urgent shipment as a goodwill gesture.",
+      "Promise outcomes that depend on the airline, accept the customer's production costs or pay for special services such as an on-board courier (OBC)."],
+    fr: ["Appel urgent du responsable de production d'un client de Vic",
+      "Vous êtes opérateur·rice fret aérien chez TransMed Logistics. Pere Camps, responsable de production de Recanvis Industrials Vic, vous appelle au sujet d'un envoi aérien de pièces détachées vers Francfort.",
+      "Comprendre l'urgence, donner des informations claires et proposer un plan d'action, en convenant de qui prend en charge chaque coût.",
+      "Ouvrir et suivre des recherches auprès de la compagnie aérienne, donner des nouvelles régulières et réserver de l'espace sur des vols si le client en a besoin.",
+      "Avec l'accord du responsable aérien : prendre en charge jusqu'à 340 € d'un envoi urgent à titre commercial.",
+      "Promettre des résultats qui dépendent de la compagnie aérienne, accepter les coûts de production du client ou payer des services spéciaux comme un coursier à bord (OBC)."] },
+
+  "T-R08": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada del director de qualitat d'un laboratori farmacèutic",
+      "Ets responsable d'operacions marítimes a TransMed Logistics. Et truca el Dr. Marc Riera, director de qualitat de Laboratoris Farmacèutics Penedès, per un contenidor reefer que transporteu cap a Montreal.",
+      "Gestionar la trucada amb calma, donar informació traçable i activar els procediments que calguin sense reconèixer cap responsabilitat abans d'una investigació.",
+      "Facilitar registres i informes tècnics de l'enviament, obrir sinistres amb l'asseguradora, demanar peritatges independents i aturar la mercaderia a destinació si cal.",
+      "Amb autorització del director general: ajornar fins a 60 dies el venciment de factures de transport mentre es resol una incidència.",
+      "Reconèixer responsabilitats abans d'una investigació, anul·lar factures de transport ni prometre imports d'indemnització."],
+    es: ["Llamada del director de calidad de un laboratorio farmacéutico",
+      "Eres responsable de operaciones marítimas en TransMed Logistics. Te llama el Dr. Marc Riera, director de calidad de Laboratoris Farmacèutics Penedès, por un contenedor reefer que transportáis a Montreal.",
+      "Gestionar la llamada con calma, dar información trazable y activar los procedimientos necesarios sin reconocer ninguna responsabilidad antes de una investigación.",
+      "Facilitar registros e informes técnicos del envío, abrir siniestros con la aseguradora, pedir peritajes independientes y retener la mercancía en destino si hace falta.",
+      "Con autorización del director general: aplazar hasta 60 días el vencimiento de facturas de transporte mientras se resuelve una incidencia.",
+      "Reconocer responsabilidades antes de una investigación, anular facturas de transporte ni prometer importes de indemnización."],
+    en: ["Call from the quality director of a pharmaceutical laboratory",
+      "You are head of ocean operations at TransMed Logistics. Dr Marc Riera, quality director at Laboratoris Farmacèutics Penedès, is calling you about a reefer container you are shipping to Montreal.",
+      "Handle the call calmly, give traceable information and trigger the necessary procedures without admitting any liability before an investigation.",
+      "Provide the shipment's technical records and reports, open claims with the insurer, request independent surveys and hold the goods at destination if necessary.",
+      "With the managing director's approval: defer the due date of transport invoices by up to 60 days while an incident is resolved.",
+      "Admit liability before an investigation, cancel transport invoices or promise compensation amounts."],
+    fr: ["Appel du directeur qualité d'un laboratoire pharmaceutique",
+      "Vous êtes responsable des opérations maritimes chez TransMed Logistics. Le Dr Marc Riera, directeur qualité de Laboratoris Farmacèutics Penedès, vous appelle au sujet d'un conteneur reefer que vous transportez vers Montréal.",
+      "Gérer l'appel avec calme, donner des informations traçables et déclencher les procédures nécessaires sans reconnaître de responsabilité avant une enquête.",
+      "Fournir les relevés et rapports techniques de l'envoi, ouvrir des sinistres auprès de l'assureur, demander des expertises indépendantes et bloquer la marchandise à destination si nécessaire.",
+      "Avec l'accord du directeur général : reporter jusqu'à 60 jours l'échéance des factures de transport pendant la résolution d'un incident.",
+      "Reconnaître une responsabilité avant une enquête, annuler des factures de transport ou promettre des montants d'indemnisation."] },
+
+  "T-R09": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada del director general d'un importador del Maresme",
+      "Ets representant duaner a TransMed Logistics. Et truca Sergi Mas, director general d'Importacions Tecnològiques Maresme, per una importació de Corea de la qual feu el despatx.",
+      "Entendre el problema, explicar la situació amb dades i proves, prioritzar que el client tingui la mercaderia i retenir-lo sense excedir el marge.",
+      "Explicar procediments duaners, preparar al·legacions sense cost i tramitar pagaments a la duana perquè la mercaderia surti com més aviat millor.",
+      "Amb autorització del director general: assumir fins a 975 € dels costos d'una incidència com a gest comercial, si el client continua treballant amb vosaltres.",
+      "Assumir impostos que el client deu igualment, pagar sancions senceres ni reconèixer culpa abans d'analitzar el cas."],
+    es: ["Llamada del director general de un importador del Maresme",
+      "Eres representante aduanero en TransMed Logistics. Te llama Sergi Mas, director general de Importacions Tecnològiques Maresme, por una importación de Corea de la que hacéis el despacho.",
+      "Entender el problema, explicar la situación con datos y pruebas, priorizar que el cliente tenga la mercancía y retenerlo sin exceder el margen.",
+      "Explicar procedimientos aduaneros, preparar alegaciones sin coste y tramitar pagos a la aduana para que la mercancía salga lo antes posible.",
+      "Con autorización del director general: asumir hasta 975 € de los costes de una incidencia como gesto comercial, si el cliente sigue trabajando con vosotros.",
+      "Asumir impuestos que el cliente debe igualmente, pagar sanciones enteras ni reconocer culpa antes de analizar el caso."],
+    en: ["Call from the managing director of an importer in the Maresme",
+      "You are a customs representative at TransMed Logistics. Sergi Mas, managing director of Importacions Tecnològiques Maresme, is calling you about an import from Korea that you are clearing.",
+      "Understand the problem, explain the situation with data and evidence, prioritise getting the goods to the customer and keep the account without exceeding your authority.",
+      "Explain customs procedures, prepare appeals free of charge and process payments to customs so the goods are released as soon as possible.",
+      "With the managing director's approval: cover up to €975 of an incident's costs as a goodwill gesture, if the customer keeps working with you.",
+      "Pay taxes the customer owes anyway, pay whole penalties or admit fault before analysing the case."],
+    fr: ["Appel du directeur général d'un importateur du Maresme",
+      "Vous êtes représentant·e en douane chez TransMed Logistics. Sergi Mas, directeur général d'Importacions Tecnològiques Maresme, vous appelle au sujet d'une importation de Corée que vous dédouanez.",
+      "Comprendre le problème, expliquer la situation avec des données et des preuves, donner la priorité à la mise à disposition de la marchandise et garder le client sans dépasser votre marge.",
+      "Expliquer les procédures douanières, préparer des observations sans frais et effectuer les paiements en douane pour que la marchandise sorte au plus vite.",
+      "Avec l'accord du directeur général : prendre en charge jusqu'à 975 € des coûts d'un incident à titre commercial, si le client continue à travailler avec vous.",
+      "Prendre en charge des taxes que le client doit de toute façon, payer des amendes entières ou reconnaître une faute avant d'analyser le dossier."] },
+
+  "T-R10": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada del propietari d'una empresa de mobles d'Alzira",
+      "Ets director comercial de TransMed Logistics. Et truca Josep Mira, propietari de Mobles Ribera, per una factura relacionada amb un contenidor que va arribar a València.",
+      "Entendre la queixa, comprovar els fets i defensar la posició de l'empresa amb proves, fent només concessions limitades i a canvi d'alguna cosa.",
+      "Enviar proves i justificants, explicar el càlcul de les factures i fraccionar un pagament en 2 terminis.",
+      "Amb autorització del director general: demanar una rebaixa a la naviliera (sense garantia) i assumir fins a un 20% de l'import (480 €) si el client manté el volum amb vosaltres.",
+      "Anul·lar factures, assumir més d'un 20% de l'import ni prometre rebaixes de tercers."],
+    es: ["Llamada del propietario de una empresa de muebles de Alzira",
+      "Eres director comercial de TransMed Logistics. Te llama Josep Mira, propietario de Mobles Ribera, por una factura relacionada con un contenedor que llegó a Valencia.",
+      "Entender la queja, comprobar los hechos y defender la posición de la empresa con pruebas, haciendo solo concesiones limitadas y a cambio de algo.",
+      "Enviar pruebas y justificantes, explicar el cálculo de las facturas y fraccionar un pago en 2 plazos.",
+      "Con autorización del director general: pedir una rebaja a la naviera (sin garantía) y asumir hasta un 20% del importe (480 €) si el cliente mantiene el volumen con vosotros.",
+      "Anular facturas, asumir más de un 20% del importe ni prometer rebajas de terceros."],
+    en: ["Call from the owner of a furniture company in Alzira",
+      "You are sales director at TransMed Logistics. Josep Mira, owner of Mobles Ribera, is calling you about an invoice related to a container that arrived in Valencia.",
+      "Understand the complaint, check the facts and defend the company's position with evidence, making only limited concessions and in exchange for something.",
+      "Send evidence and supporting documents, explain how the invoices are calculated and split a payment into 2 instalments.",
+      "With the managing director's approval: ask the shipping line for a reduction (no guarantee) and cover up to 20% of the amount (€480) if the customer keeps their volume with you.",
+      "Cancel invoices, cover more than 20% of the amount or promise reductions from third parties."],
+    fr: ["Appel du propriétaire d'une entreprise de meubles d'Alzira",
+      "Vous êtes directeur·rice commercial·e de TransMed Logistics. Josep Mira, propriétaire de Mobles Ribera, vous appelle au sujet d'une facture liée à un conteneur arrivé à Valence.",
+      "Comprendre la plainte, vérifier les faits et défendre la position de l'entreprise avec des preuves, en ne faisant que des concessions limitées et en échange de quelque chose.",
+      "Envoyer des preuves et des justificatifs, expliquer le calcul des factures et fractionner un paiement en 2 échéances.",
+      "Avec l'accord du directeur général : demander une réduction à la compagnie maritime (sans garantie) et prendre en charge jusqu'à 20 % du montant (480 €) si le client maintient son volume chez vous.",
+      "Annuler des factures, prendre en charge plus de 20 % du montant ou promettre des réductions de tiers."] },
+
+  "T-A04": { show: ["client", "contact", "rate"],
+    ca: ["Consulta d'un comprador d'electrònica sobre una importació d'Àsia",
+      "Ets assessor logístic a TransMed Logistics. Et truca Raúl Gómez, cap de compres d'Electrònica Delta BCN, que està preparant una compra a un proveïdor de Shenzhen.",
+      "Entendre què ha de decidir, ajudar-lo amb dades i explicacions clares i oferir el vostre servei.",
+      "Fer comparatives de costos, explicar els Incoterms i oferir el vostre transport i assegurança.",
+      "Amb autorització del cap comercial: mantenir el nòlit cotitzat 30 dies en lloc de 15.",
+      "Garantir com actuaran tercers (proveïdors o navilieres) ni donar assessorament legal sobre contractes de compravenda."],
+    es: ["Consulta de un comprador de electrónica sobre una importación de Asia",
+      "Eres asesor logístico en TransMed Logistics. Te llama Raúl Gómez, jefe de compras de Electrònica Delta BCN, que está preparando una compra a un proveedor de Shenzhen.",
+      "Entender qué tiene que decidir, ayudarle con datos y explicaciones claras y ofrecer vuestro servicio.",
+      "Hacer comparativas de costes, explicar los Incoterms y ofrecer vuestro transporte y seguro.",
+      "Con autorización del jefe comercial: mantener el flete cotizado 30 días en lugar de 15.",
+      "Garantizar cómo actuarán terceros (proveedores o navieras) ni dar asesoramiento legal sobre contratos de compraventa."],
+    en: ["Electronics buyer's query about an import from Asia",
+      "You are a logistics adviser at TransMed Logistics. Raúl Gómez, purchasing manager at Electrònica Delta BCN, is calling you. He is preparing a purchase from a supplier in Shenzhen.",
+      "Understand what he needs to decide, help him with clear data and explanations, and offer your service.",
+      "Compare costs, explain Incoterms and offer your transport and insurance.",
+      "With the sales manager's approval: hold the quoted freight rate for 30 days instead of 15.",
+      "Guarantee how third parties (suppliers or shipping lines) will act or give legal advice on sales contracts."],
+    fr: ["Question d'un acheteur d'électronique sur une importation d'Asie",
+      "Vous êtes conseiller·ère logistique chez TransMed Logistics. Raúl Gómez, responsable des achats d'Electrònica Delta BCN, vous appelle. Il prépare un achat auprès d'un fournisseur de Shenzhen.",
+      "Comprendre ce qu'il doit décider, l'aider avec des données et des explications claires et proposer votre service.",
+      "Comparer les coûts, expliquer les Incoterms et proposer votre transport et votre assurance.",
+      "Avec l'accord du responsable commercial : maintenir le fret coté 30 jours au lieu de 15.",
+      "Garantir le comportement de tiers (fournisseurs ou compagnies maritimes) ou donner un avis juridique sur des contrats de vente."] },
+
+  "T-A05": { show: ["client", "contact", "shipment"],
+    ca: ["Consulta d'una exportadora d'oli amb un contenidor cap a Mèxic",
+      "Ets operatiu d'exportació marítima a TransMed Logistics. Et truca Carla Pujol, responsable d'exportació d'Olis Garrigues Export, que té un contenidor en camí cap a Veracruz.",
+      "Entendre què vol fer la clienta, explicar-li el procediment, el cost i els riscos, i acordar els passos següents.",
+      "Tramitar gestions documentals del B/L, organitzar la recollida de documents amb missatger i explicar riscos i alternatives.",
+      "Amb autorització del cap d'exportació: no cobrar una gestió documental de fins a 50 € a una clienta habitual.",
+      "Alliberar mercaderia sense els documents que corresponen ni decidir per la clienta qüestions sobre el cobrament de la seva venda."],
+    es: ["Consulta de una exportadora de aceite con un contenedor hacia México",
+      "Eres operativo de exportación marítima en TransMed Logistics. Te llama Carla Pujol, responsable de exportación de Olis Garrigues Export, que tiene un contenedor en camino hacia Veracruz.",
+      "Entender qué quiere hacer la clienta, explicarle el procedimiento, el coste y los riesgos, y acordar los pasos siguientes.",
+      "Tramitar gestiones documentales del B/L, organizar la recogida de documentos con mensajero y explicar riesgos y alternativas.",
+      "Con autorización del jefe de exportación: no cobrar una gestión documental de hasta 50 € a una clienta habitual.",
+      "Liberar mercancía sin los documentos correspondientes ni decidir por la clienta cuestiones sobre el cobro de su venta."],
+    en: ["Query from an olive oil exporter with a container bound for Mexico",
+      "You are an ocean export operator at TransMed Logistics. Carla Pujol, export manager at Olis Garrigues Export, is calling you. She has a container on its way to Veracruz.",
+      "Understand what the customer wants to do, explain the procedure, cost and risks, and agree on the next steps.",
+      "Handle B/L paperwork, arrange courier collection of documents and explain the risks and alternatives.",
+      "With the export manager's approval: waive a documentation fee of up to €50 for a regular customer.",
+      "Release goods without the required documents or decide for the customer on matters concerning payment for her sale."],
+    fr: ["Question d'une exportatrice d'huile avec un conteneur vers le Mexique",
+      "Vous êtes opérateur·rice export maritime chez TransMed Logistics. Carla Pujol, responsable export d'Olis Garrigues Export, vous appelle. Elle a un conteneur en route vers Veracruz.",
+      "Comprendre ce que la cliente veut faire, lui expliquer la procédure, le coût et les risques, et convenir des étapes suivantes.",
+      "Effectuer les formalités documentaires du B/L, organiser l'enlèvement de documents par coursier et expliquer les risques et les alternatives.",
+      "Avec l'accord du responsable export : ne pas facturer une formalité documentaire jusqu'à 50 € à une cliente habituelle.",
+      "Libérer la marchandise sans les documents requis ou décider à la place de la cliente de questions concernant l'encaissement de sa vente."] },
+
+  "T-A06": { show: ["client", "contact"],
+    ca: ["Consulta d'un fabricant de pintures del Baix Llobregat",
+      "Ets tècnic d'operacions especials a TransMed Logistics. Et truca Jaume Roig, responsable de magatzem de Pintures Industrials Baix Llobregat, per un enviament que volen fer al Marroc.",
+      "Entendre què vol enviar, explicar-li els requisits i els passos, obtenir les dades que calen i deixar clar què ha d'enviar el client.",
+      "Gestionar reserves especials, preparar la documentació a partir de la informació del client i organitzar el transport fins al port.",
+      "Amb autorització del cap d'operacions: revisar documentació prèvia sense cost (normalment 60 €).",
+      "Acceptar reserves sense la documentació obligatòria, declarar la mercaderia com una altra cosa ni prometre espai abans que la naviliera ho aprovi."],
+    es: ["Consulta de un fabricante de pinturas del Baix Llobregat",
+      "Eres técnico de operaciones especiales en TransMed Logistics. Te llama Jaume Roig, responsable de almacén de Pintures Industrials Baix Llobregat, por un envío que quieren hacer a Marruecos.",
+      "Entender qué quiere enviar, explicarle los requisitos y los pasos, obtener los datos necesarios y dejar claro qué tiene que enviar el cliente.",
+      "Gestionar reservas especiales, preparar la documentación a partir de la información del cliente y organizar el transporte hasta el puerto.",
+      "Con autorización del jefe de operaciones: revisar documentación previa sin coste (normalmente 60 €).",
+      "Aceptar reservas sin la documentación obligatoria, declarar la mercancía como otra cosa ni prometer espacio antes de que la naviera lo apruebe."],
+    en: ["Query from a paint manufacturer in the Baix Llobregat",
+      "You are a special operations officer at TransMed Logistics. Jaume Roig, warehouse manager at Pintures Industrials Baix Llobregat, is calling you about a shipment they want to send to Morocco.",
+      "Understand what he wants to ship, explain the requirements and steps, get the data you need and make clear what the customer must send.",
+      "Handle special bookings, prepare documents from the customer's information and arrange transport to the port.",
+      "With the operations manager's approval: check documents in advance free of charge (normally €60).",
+      "Accept bookings without the mandatory documents, declare the goods as something else or promise space before the shipping line approves it."],
+    fr: ["Question d'un fabricant de peintures du Baix Llobregat",
+      "Vous êtes technicien·ne des opérations spéciales chez TransMed Logistics. Jaume Roig, responsable d'entrepôt de Pintures Industrials Baix Llobregat, vous appelle au sujet d'un envoi qu'ils veulent faire au Maroc.",
+      "Comprendre ce qu'il veut expédier, lui expliquer les exigences et les étapes, obtenir les données nécessaires et préciser ce que le client doit envoyer.",
+      "Gérer des réservations spéciales, préparer les documents à partir des informations du client et organiser le transport jusqu'au port.",
+      "Avec l'accord du responsable des opérations : vérifier les documents en amont gratuitement (normalement 60 €).",
+      "Accepter des réservations sans les documents obligatoires, déclarer la marchandise comme autre chose ou promettre de l'espace avant l'accord de la compagnie maritime."] },
+
+  "T-A07": { show: ["client", "contact", "shipment", "rate"],
+    ca: ["Consulta d'un client d'escumes tècniques del Vallès",
+      "Ets operatiu aeri a TransMed Logistics. Et truca Marc Vila, responsable de logística d'Escumes Tècniques Vallès, per un enviament aeri a Nova York.",
+      "Entendre el dubte, explicar-lo amb les dades del client i proposar opcions per reduir-li el cost.",
+      "Fer els càlculs amb el client, oferir altres modalitats de transport i suggerir canvis d'embalatge.",
+      "Amb autorització del cap d'aeri: deixar el grupatge aeri a 2,20 €/kg si es compromet a un enviament mensual.",
+      "Canviar les normes de facturació de les aerolínies."],
+    es: ["Consulta de un cliente de espumas técnicas del Vallès",
+      "Eres operativo aéreo en TransMed Logistics. Te llama Marc Vila, responsable de logística de Escumes Tècniques Vallès, por un envío aéreo a Nueva York.",
+      "Entender la duda, explicarla con los datos del cliente y proponer opciones para reducirle el coste.",
+      "Hacer los cálculos con el cliente, ofrecer otras modalidades de transporte y sugerir cambios de embalaje.",
+      "Con autorización del jefe de aéreo: dejar el grupaje aéreo a 2,20 €/kg si se compromete a un envío mensual.",
+      "Cambiar las normas de facturación de las aerolíneas."],
+    en: ["Query from a technical foam customer in the Vallès",
+      "You are an air freight operator at TransMed Logistics. Marc Vila, logistics manager at Escumes Tècniques Vallès, is calling you about an air shipment to New York.",
+      "Understand his question, explain it using the customer's own data and propose options to reduce his cost.",
+      "Work out the figures with the customer, offer other transport modes and suggest packaging changes.",
+      "With the air freight manager's approval: lower air consolidation to €2.20/kg if he commits to a monthly shipment.",
+      "Change the airlines' charging rules."],
+    fr: ["Question d'un client de mousses techniques du Vallès",
+      "Vous êtes opérateur·rice fret aérien chez TransMed Logistics. Marc Vila, responsable logistique d'Escumes Tècniques Vallès, vous appelle au sujet d'un envoi aérien vers New York.",
+      "Comprendre sa question, l'expliquer avec les données du client et proposer des options pour réduire son coût.",
+      "Faire les calculs avec le client, proposer d'autres modes de transport et suggérer des changements d'emballage.",
+      "Avec l'accord du responsable aérien : passer le groupage aérien à 2,20 €/kg s'il s'engage sur un envoi mensuel.",
+      "Modifier les règles de facturation des compagnies aériennes."] },
+
+  "T-A08": { show: ["client", "contact", "goods"],
+    ca: ["Consulta de la directora financera d'una multinacional d'electrònica",
+      "Ets especialista duaner a TransMed Logistics. Et truca Elena Navarro, directora financera d'Iberotec Components, per uns components de Corea que arribaran a Rotterdam.",
+      "Respondre amb precisió tècnica les seves preguntes i tancar la contractació del servei.",
+      "Gestionar trànsits duaners amb la vostra garantia, emmagatzemar al vostre dipòsit duaner a tarifa i fer sortides parcials o reexportacions.",
+      "Amb autorització del director d'operacions: un 10% de descompte en l'emmagatzematge si es compromet a més de 3 mesos.",
+      "Garantir terminis de la duana, donar assessorament fiscal general ni permetre manipulacions no autoritzades al dipòsit."],
+    es: ["Consulta de la directora financiera de una multinacional de electrónica",
+      "Eres especialista aduanero en TransMed Logistics. Te llama Elena Navarro, directora financiera de Iberotec Components, por unos componentes de Corea que llegarán a Róterdam.",
+      "Responder con precisión técnica a sus preguntas y cerrar la contratación del servicio.",
+      "Gestionar tránsitos aduaneros con vuestra garantía, almacenar en vuestro depósito aduanero a tarifa y hacer salidas parciales o reexportaciones.",
+      "Con autorización del director de operaciones: un 10% de descuento en el almacenaje si se compromete a más de 3 meses.",
+      "Garantizar plazos de la aduana, dar asesoramiento fiscal general ni permitir manipulaciones no autorizadas en el depósito."],
+    en: ["Query from the finance director of an electronics multinational",
+      "You are a customs specialist at TransMed Logistics. Elena Navarro, finance director at Iberotec Components, is calling you about components from Korea that will arrive in Rotterdam.",
+      "Answer her questions with technical precision and close the service contract.",
+      "Handle customs transits under your guarantee, store goods in your customs warehouse at the standard rate and carry out partial releases or re-exports.",
+      "With the operations director's approval: a 10% storage discount if she commits to more than 3 months.",
+      "Guarantee customs timescales, give general tax advice or allow unauthorised handling in the warehouse."],
+    fr: ["Question de la directrice financière d'une multinationale d'électronique",
+      "Vous êtes spécialiste en douane chez TransMed Logistics. Elena Navarro, directrice financière d'Iberotec Components, vous appelle au sujet de composants de Corée qui arriveront à Rotterdam.",
+      "Répondre avec précision technique à ses questions et conclure le contrat de service.",
+      "Gérer des transits douaniers sous votre garantie, stocker dans votre entrepôt sous douane au tarif standard et effectuer des sorties partielles ou des réexportations.",
+      "Avec l'accord du directeur des opérations : 10 % de remise sur le stockage si elle s'engage sur plus de 3 mois.",
+      "Garantir les délais de la douane, donner des conseils fiscaux généraux ou autoriser des manipulations non autorisées dans l'entrepôt."] },
+
+  "T-A09": { show: ["client", "contact", "shipment"],
+    ca: ["Consulta d'un fabricant de maquinària agrícola de la Segarra",
+      "Ets consultor de riscos a TransMed Logistics. Et truca Francesc Bonet, gerent de Maquinària Agrícola Segarra, per l'exportació d'una màquina al Brasil.",
+      "Entendre què pensa el client, corregir-li els malentesos amb números i tancar el servei adequat.",
+      "Calcular riscos i cobertures, cotitzar assegurances de transport i emetre certificats d'assegurança.",
+      "Amb autorització del cap de riscos: aplicar una prima del 0,30% si contracta una pòlissa anual oberta.",
+      "Donar assessorament legal sobre contractes ni assumir vosaltres el risc de la mercaderia."],
+    es: ["Consulta de un fabricante de maquinaria agrícola de la Segarra",
+      "Eres consultor de riesgos en TransMed Logistics. Te llama Francesc Bonet, gerente de Maquinària Agrícola Segarra, por la exportación de una máquina a Brasil.",
+      "Entender qué piensa el cliente, corregirle los malentendidos con números y cerrar el servicio adecuado.",
+      "Calcular riesgos y coberturas, cotizar seguros de transporte y emitir certificados de seguro.",
+      "Con autorización del jefe de riesgos: aplicar una prima del 0,30% si contrata una póliza anual abierta.",
+      "Dar asesoramiento legal sobre contratos ni asumir vosotros el riesgo de la mercancía."],
+    en: ["Query from an agricultural machinery maker in the Segarra",
+      "You are a risk consultant at TransMed Logistics. Francesc Bonet, manager of Maquinària Agrícola Segarra, is calling you about exporting a machine to Brazil.",
+      "Understand what the customer thinks, correct any misunderstandings with figures and close the right service.",
+      "Calculate risks and cover, quote cargo insurance and issue insurance certificates.",
+      "With the risk manager's approval: apply a 0.30% premium if he takes out an annual open policy.",
+      "Give legal advice on contracts or take on the risk of the goods yourselves."],
+    fr: ["Question d'un fabricant de machines agricoles de la Segarra",
+      "Vous êtes consultant·e en risques chez TransMed Logistics. Francesc Bonet, gérant de Maquinària Agrícola Segarra, vous appelle au sujet de l'exportation d'une machine au Brésil.",
+      "Comprendre ce que pense le client, corriger les malentendus avec des chiffres et conclure le service adapté.",
+      "Calculer les risques et les garanties, coter des assurances transport et émettre des certificats d'assurance.",
+      "Avec l'accord du responsable risques : appliquer une prime de 0,30 % s'il souscrit une police annuelle ouverte.",
+      "Donner des conseils juridiques sur des contrats ou prendre vous-mêmes le risque de la marchandise."] },
+
+  "T-A10": { show: ["client", "contact", "shipment"],
+    ca: ["Trucada del director de compres d'una distribuïdora esportiva",
+      "Ets cap d'importació marítima a TransMed Logistics. Et truca Toni Llobet, director de compres de Distribucions Esportives Maresme, per un contenidor del Vietnam que arriba d'aquí a 48 hores.",
+      "Entendre el problema, calmar el client i donar-li un pla pas a pas amb terminis, costos i implicacions.",
+      "Coordinar correccions documentals amb proveïdors i navilieres, demanar recomptes a la terminal i explicar les opcions disponibles.",
+      "Amb autorització del cap d'importació: no cobrar una gestió documental de fins a 60 €.",
+      "Alterar documents, declarar a la duana dades que no coincideixin amb el manifest ni decidir pel client com ha d'actuar amb el seu banc."],
+    es: ["Llamada del director de compras de una distribuidora deportiva",
+      "Eres jefe de importación marítima en TransMed Logistics. Te llama Toni Llobet, director de compras de Distribucions Esportives Maresme, por un contenedor de Vietnam que llega dentro de 48 horas.",
+      "Entender el problema, calmar al cliente y darle un plan paso a paso con plazos, costes e implicaciones.",
+      "Coordinar correcciones documentales con proveedores y navieras, pedir recuentos en la terminal y explicar las opciones disponibles.",
+      "Con autorización del jefe de importación: no cobrar una gestión documental de hasta 60 €.",
+      "Alterar documentos, declarar en aduana datos que no coincidan con el manifiesto ni decidir por el cliente cómo actuar con su banco."],
+    en: ["Call from the purchasing director of a sports distributor",
+      "You are head of ocean imports at TransMed Logistics. Toni Llobet, purchasing director at Distribucions Esportives Maresme, is calling you about a container from Vietnam arriving in 48 hours.",
+      "Understand the problem, calm the customer down and give him a step-by-step plan with deadlines, costs and implications.",
+      "Coordinate document corrections with suppliers and shipping lines, request tallies at the terminal and explain the options available.",
+      "With the import manager's approval: waive a documentation fee of up to €60.",
+      "Alter documents, declare data to customs that does not match the manifest or decide for the customer how to deal with his bank."],
+    fr: ["Appel du directeur des achats d'un distributeur d'articles de sport",
+      "Vous êtes responsable import maritime chez TransMed Logistics. Toni Llobet, directeur des achats de Distribucions Esportives Maresme, vous appelle au sujet d'un conteneur du Vietnam qui arrive dans 48 heures.",
+      "Comprendre le problème, calmer le client et lui donner un plan étape par étape avec délais, coûts et conséquences.",
+      "Coordonner des corrections documentaires avec les fournisseurs et les compagnies maritimes, demander des pointages au terminal et expliquer les options disponibles.",
+      "Avec l'accord du responsable import : ne pas facturer une formalité documentaire jusqu'à 60 €.",
+      "Modifier des documents, déclarer en douane des données qui ne correspondent pas au manifeste ou décider à la place du client comment agir avec sa banque."] },
+
+  // NEGOCIACIÓ: només l'objectiu visible passa a general
+  "T-N04": { obj: {
+    ca: "Tancar el contracte anual en condicions rendibles i sense assumir riscos de costos que no controles.",
+    es: "Cerrar el contrato anual en condiciones rentables y sin asumir riesgos de costes que no controlas.",
+    en: "Close the annual contract on profitable terms without taking on cost risks you do not control.",
+    fr: "Conclure le contrat annuel à des conditions rentables sans assumer de risques de coûts que vous ne maîtrisez pas." } },
+  "T-N05": { obj: {
+    ca: "Tancar el nou servei amb un preu rendible i un compromís de termini realista.",
+    es: "Cerrar el nuevo servicio con un precio rentable y un compromiso de plazo realista.",
+    en: "Close the new service at a profitable price with a realistic transit-time commitment.",
+    fr: "Conclure le nouveau service à un prix rentable avec un engagement de délai réaliste." } },
+  "T-N06": { obj: {
+    ca: "Acordar unes condicions de crèdit dins de la política de l'empresa.",
+    es: "Acordar unas condiciones de crédito dentro de la política de la empresa.",
+    en: "Agree credit terms within the company's policy.",
+    fr: "Convenir de conditions de crédit conformes à la politique de l'entreprise." } },
+  "T-N07": { obj: {
+    ca: "Presentar una oferta transparent i defensable, deixant clar què inclou i què no.",
+    es: "Presentar una oferta transparente y defendible, dejando claro qué incluye y qué no.",
+    en: "Present a transparent, defensible offer, making clear what is and is not included.",
+    fr: "Présenter une offre transparente et défendable, en précisant ce qu'elle inclut et ce qu'elle n'inclut pas." } },
+  "T-N08": { obj: {
+    ca: "Retenir el client sense posar en risc la rendibilitat del contracte.",
+    es: "Retener al cliente sin poner en riesgo la rentabilidad del contrato.",
+    en: "Keep the customer without putting the contract's profitability at risk.",
+    fr: "Garder le client sans mettre en danger la rentabilité du contrat." } },
+  "T-N09": { obj: {
+    ca: "Acordar un sistema de penalitzacions acceptable per a totes dues parts i amb límits clars.",
+    es: "Acordar un sistema de penalizaciones aceptable para ambas partes y con límites claros.",
+    en: "Agree a penalty system that both sides can accept, with clear limits.",
+    fr: "Convenir d'un système de pénalités acceptable pour les deux parties et avec des limites claires." } },
+  "T-N10": { obj: {
+    ca: "Retenir el client amb un pla creïble i una compensació proporcionada.",
+    es: "Retener al cliente con un plan creíble y una compensación proporcionada.",
+    en: "Keep the customer with a credible plan and proportionate compensation.",
+    fr: "Garder le client avec un plan crédible et une compensation proportionnée." } }
+};
+
+// Retallada progressiva d'ajudes · EMPRESA COMERCIAL
+// show: files de la fitxa visibles abans de la trucada (la resta, a «Consultar el sistema»)
+// [títol, situació, objectiu, pots oferir, amb autorització, no pots]
+const OVERLAY_C = {
+  "C-R04": { show: ["company", "client", "contact"],
+    ca: ["Trucada del distribuïdor alemany",
+      "Ets export manager de Petit Electrodomèstic Mediterrani, que fabrica bulls d'aigua elèctrics. Et truca Thomas Huber, director de compres de Küchenwelt Vertrieb, el vostre distribuïdor a Alemanya.",
+      "Entendre el problema, contenir-lo i acordar un pla amb dates i responsables.",
+      "Reposar producte defectuós a càrrec vostre per grupatge, autoritzar-ne la destrucció amb certificat i enviar informes de qualitat.",
+      "Amb autorització del director de qualitat: enviaments urgents per missatger (fins a 420 €) i un 2% de descompte en la propera comanda.",
+      "Retirar o abonar lots sencers sense anàlisi ni compensar vendes perdudes dels clients."],
+    es: ["Llamada del distribuidor alemán",
+      "Eres export manager de Petit Electrodomèstic Mediterrani, que fabrica hervidores de agua eléctricos. Te llama Thomas Huber, director de compras de Küchenwelt Vertrieb, vuestro distribuidor en Alemania.",
+      "Entender el problema, contenerlo y acordar un plan con fechas y responsables.",
+      "Reponer producto defectuoso a vuestro cargo por grupaje, autorizar su destrucción con certificado y enviar informes de calidad.",
+      "Con autorización del director de calidad: envíos urgentes por mensajero (hasta 420 €) y un 2% de descuento en el próximo pedido.",
+      "Retirar o abonar lotes enteros sin análisis ni compensar ventas perdidas de los clientes."],
+    en: ["Call from the German distributor",
+      "You are export manager at Petit Electrodomèstic Mediterrani, which makes electric kettles. Thomas Huber, purchasing director at Küchenwelt Vertrieb, your distributor in Germany, is calling you.",
+      "Understand the problem, contain it and agree a plan with dates and owners.",
+      "Replace defective product at your cost by groupage, authorise its destruction with a certificate and send quality reports.",
+      "With the quality director's approval: urgent courier shipments (up to €420) and a 2% discount on the next order.",
+      "Withdraw or credit whole batches without analysis or compensate customers' lost sales."],
+    fr: ["Appel du distributeur allemand",
+      "Vous êtes export manager chez Petit Electrodomèstic Mediterrani, fabricant de bouilloires électriques. Thomas Huber, directeur des achats de Küchenwelt Vertrieb, votre distributeur en Allemagne, vous appelle.",
+      "Comprendre le problème, le contenir et convenir d'un plan avec des dates et des responsables.",
+      "Remplacer à vos frais le produit défectueux en groupage, autoriser sa destruction avec certificat et envoyer des rapports qualité.",
+      "Avec l'accord du directeur qualité : envois urgents par coursier (jusqu'à 420 €) et 2 % de remise sur la prochaine commande.",
+      "Retirer ou rembourser des lots entiers sans analyse ou compenser les ventes perdues des clients."] },
+
+  "C-R05": { show: ["company", "client", "contact", "order"],
+    ca: ["Trucada del cap d'importacions d'un client de Tòquio",
+      "Ets coordinador d'exportació a Bosses i Complements Igualada. Et truca Kenji Tanaka, cap d'importacions de Tokyo Select, per la comanda que teniu en curs.",
+      "Atendre el client amb informació certa, donar dates fermes i proposar solucions que limitin el cost per a l'empresa.",
+      "Confirmar per escrit dates de sortida i enviar per aeri fins a 300 unitats pagant vosaltres el 50% del transport aeri.",
+      "Amb autorització del director comercial: enviar per aeri fins a 600 unitats pagant-ne el 50%, o 300 pagant-ne el 100%.",
+      "Enviar comandes senceres per aeri a càrrec vostre ni fer descomptes de més del 3%."],
+    es: ["Llamada del jefe de importaciones de un cliente de Tokio",
+      "Eres coordinador de exportación en Bosses i Complements Igualada. Te llama Kenji Tanaka, jefe de importaciones de Tokyo Select, por el pedido que tenéis en curso.",
+      "Atender al cliente con información cierta, dar fechas firmes y proponer soluciones que limiten el coste para la empresa.",
+      "Confirmar por escrito fechas de salida y enviar por aéreo hasta 300 unidades pagando vosotros el 50% del transporte aéreo.",
+      "Con autorización del director comercial: enviar por aéreo hasta 600 unidades pagando el 50%, o 300 pagando el 100%.",
+      "Enviar pedidos enteros por aéreo a vuestro cargo ni hacer descuentos de más del 3%."],
+    en: ["Call from the import manager of a customer in Tokyo",
+      "You are export coordinator at Bosses i Complements Igualada. Kenji Tanaka, import manager at Tokyo Select, is calling you about the order you have in progress.",
+      "Look after the customer with accurate information, give firm dates and propose solutions that limit the cost to the company.",
+      "Confirm departure dates in writing and air-freight up to 300 units, paying 50% of the air freight yourselves.",
+      "With the sales director's approval: air-freight up to 600 units paying 50%, or 300 units paying 100%.",
+      "Air-freight whole orders at your cost or give discounts above 3%."],
+    fr: ["Appel du responsable import d'un client de Tokyo",
+      "Vous êtes coordinateur·rice export chez Bosses i Complements Igualada. Kenji Tanaka, responsable import de Tokyo Select, vous appelle au sujet de la commande en cours.",
+      "Répondre au client avec des informations exactes, donner des dates fermes et proposer des solutions qui limitent le coût pour l'entreprise.",
+      "Confirmer par écrit des dates de départ et expédier par avion jusqu'à 300 unités en payant 50 % du fret aérien.",
+      "Avec l'accord du directeur commercial : expédier par avion jusqu'à 600 unités en payant 50 %, ou 300 en payant 100 %.",
+      "Expédier des commandes entières par avion à vos frais ou accorder des remises de plus de 3 %."] },
+
+  "C-R06": { show: ["company", "client", "contact", "order"],
+    ca: ["Trucada d'un client de Casablanca",
+      "Ets tècnic de comerç exterior a Maquinària d'Envasat Terrassa. Et truca Youssef Benali, gerent d'Agro Emballage Maroc, per les dues envasadores que li vau enviar.",
+      "Entendre què passa, assumir el que us correspon, explicar la solució i el calendari, i limitar els costos.",
+      "Tramitar documents d'origen nous, enviar-los per missatger a càrrec vostre i explicar al client com pot retirar la mercaderia.",
+      "Amb autorització del director d'exportació: pagar costos de magatzem a partir del 4t dia, fins a 300 €.",
+      "Pagar aranzels del client, prometre dates que depenen de la duana ni modificar documents oficials a mà."],
+    es: ["Llamada de un cliente de Casablanca",
+      "Eres técnico de comercio exterior en Maquinària d'Envasat Terrassa. Te llama Youssef Benali, gerente de Agro Emballage Maroc, por las dos envasadoras que le enviasteis.",
+      "Entender qué pasa, asumir lo que os corresponde, explicar la solución y el calendario, y limitar los costes.",
+      "Tramitar documentos de origen nuevos, enviarlos por mensajero a vuestro cargo y explicar al cliente cómo puede retirar la mercancía.",
+      "Con autorización del director de exportación: pagar costes de almacén a partir del 4.º día, hasta 300 €.",
+      "Pagar aranceles del cliente, prometer fechas que dependen de la aduana ni modificar documentos oficiales a mano."],
+    en: ["Call from a customer in Casablanca",
+      "You are a foreign trade officer at Maquinària d'Envasat Terrassa. Youssef Benali, manager of Agro Emballage Maroc, is calling you about the two packaging machines you shipped to him.",
+      "Understand what is happening, accept what is your responsibility, explain the solution and timeline, and limit costs.",
+      "Obtain new origin documents, send them by courier at your cost and explain to the customer how he can collect the goods.",
+      "With the export director's approval: pay storage costs from day 4, up to €300.",
+      "Pay the customer's duties, promise dates that depend on customs or alter official documents by hand."],
+    fr: ["Appel d'un client de Casablanca",
+      "Vous êtes technicien·ne commerce international chez Maquinària d'Envasat Terrassa. Youssef Benali, gérant d'Agro Emballage Maroc, vous appelle au sujet des deux ensacheuses que vous lui avez envoyées.",
+      "Comprendre ce qui se passe, assumer ce qui vous revient, expliquer la solution et le calendrier, et limiter les coûts.",
+      "Obtenir de nouveaux documents d'origine, les envoyer par coursier à vos frais et expliquer au client comment retirer la marchandise.",
+      "Avec l'accord du directeur export : payer les frais de magasinage à partir du 4e jour, jusqu'à 300 €.",
+      "Payer les droits de douane du client, promettre des dates qui dépendent de la douane ou modifier des documents officiels à la main."] },
+
+  "C-R07": { show: ["company", "client", "contact"],
+    ca: ["Trucada d'un importador de Brussel·les",
+      "Ets responsable d'exportació del Celler Mas Roig, al Penedès. Et truca Luc Peeters, propietari de Vins & Saveurs, el vostre importador a Brussel·les.",
+      "Entendre la queixa, comprovar-la, oferir una solució concreta i evitar que es repeteixi.",
+      "Reposar mercaderia danyada al proper enviament o per grupatge, reclamar vosaltres al transportista i comprometre-us a millorar processos.",
+      "Amb autorització del director comercial: enviar part d'una reposició per missatger urgent (260 €) i un 2% de descompte en la propera comanda.",
+      "Abonar més que la mercaderia afectada ni compensar vendes perdudes."],
+    es: ["Llamada de un importador de Bruselas",
+      "Eres responsable de exportación del Celler Mas Roig, en el Penedès. Te llama Luc Peeters, propietario de Vins & Saveurs, vuestro importador en Bruselas.",
+      "Entender la queja, comprobarla, ofrecer una solución concreta y evitar que se repita.",
+      "Reponer mercancía dañada en el próximo envío o por grupaje, reclamar vosotros al transportista y comprometeros a mejorar procesos.",
+      "Con autorización del director comercial: enviar parte de una reposición por mensajero urgente (260 €) y un 2% de descuento en el próximo pedido.",
+      "Abonar más que la mercancía afectada ni compensar ventas perdidas."],
+    en: ["Call from an importer in Brussels",
+      "You are export manager at Celler Mas Roig, in the Penedès. Luc Peeters, owner of Vins & Saveurs, your importer in Brussels, is calling you.",
+      "Understand the complaint, check it, offer a concrete solution and prevent it from happening again.",
+      "Replace damaged goods in the next shipment or by groupage, claim against the carrier yourselves and commit to improving processes.",
+      "With the sales director's approval: send part of a replacement by express courier (€260) and a 2% discount on the next order.",
+      "Credit more than the affected goods or compensate lost sales."],
+    fr: ["Appel d'un importateur de Bruxelles",
+      "Vous êtes responsable export du Celler Mas Roig, dans le Penedès. Luc Peeters, propriétaire de Vins & Saveurs, votre importateur à Bruxelles, vous appelle.",
+      "Comprendre la réclamation, la vérifier, proposer une solution concrète et éviter qu'elle se reproduise.",
+      "Remplacer la marchandise endommagée lors du prochain envoi ou en groupage, réclamer vous-mêmes auprès du transporteur et vous engager à améliorer les processus.",
+      "Avec l'accord du directeur commercial : envoyer une partie d'un remplacement par coursier express (260 €) et 2 % de remise sur la prochaine commande.",
+      "Rembourser plus que la marchandise concernée ou compenser des ventes perdues."] },
+
+  "C-R08": { show: ["company", "client", "contact", "order"],
+    ca: ["Trucada de la directora de compres d'uns grans magatzems de Londres",
+      "Ets director d'exportació de Teixits i Moda Sabadell. Et truca Emma Clarke, directora de compres de Harrington & Co, per la comanda de jerseis de temporada.",
+      "Mantenir la venda i la relació, basar-te en el contracte i fer només concessions lligades a condicions.",
+      "Aplicar les penalitzacions previstes al contracte i explicar-ne el càlcul.",
+      "Amb autorització del director general: fins a un 10% de descompte amb pagament a 60 dies, o acceptar el retorn de fins al 15% de les unitats no venudes a final de temporada.",
+      "Descomptes de més del 10%, acceptar el retorn de comandes senceres ni terminis de pagament de més de 60 dies."],
+    es: ["Llamada de la directora de compras de unos grandes almacenes de Londres",
+      "Eres director de exportación de Teixits i Moda Sabadell. Te llama Emma Clarke, directora de compras de Harrington & Co, por el pedido de jerséis de temporada.",
+      "Mantener la venta y la relación, basarte en el contrato y hacer solo concesiones ligadas a condiciones.",
+      "Aplicar las penalizaciones previstas en el contrato y explicar su cálculo.",
+      "Con autorización del director general: hasta un 10% de descuento con pago a 60 días, o aceptar la devolución de hasta el 15% de las unidades no vendidas a final de temporada.",
+      "Descuentos de más del 10%, aceptar la devolución de pedidos enteros ni plazos de pago de más de 60 días."],
+    en: ["Call from the buying director of a London department store",
+      "You are export director at Teixits i Moda Sabadell. Emma Clarke, buying director at Harrington & Co, is calling you about the order of seasonal jumpers.",
+      "Keep the sale and the relationship, rely on the contract and make only concessions tied to conditions.",
+      "Apply the penalties set out in the contract and explain how they are calculated.",
+      "With the managing director's approval: up to a 10% discount with payment at 60 days, or accept the return of up to 15% of unsold units at the end of the season.",
+      "Discounts above 10%, accepting the return of whole orders or payment terms beyond 60 days."],
+    fr: ["Appel de la directrice des achats d'un grand magasin de Londres",
+      "Vous êtes directeur·rice export de Teixits i Moda Sabadell. Emma Clarke, directrice des achats de Harrington & Co, vous appelle au sujet de la commande de pulls de saison.",
+      "Préserver la vente et la relation, vous appuyer sur le contrat et ne faire que des concessions liées à des conditions.",
+      "Appliquer les pénalités prévues au contrat et en expliquer le calcul.",
+      "Avec l'accord du directeur général : jusqu'à 10 % de remise avec paiement à 60 jours, ou accepter le retour de jusqu'à 15 % des unités invendues en fin de saison.",
+      "Des remises de plus de 10 %, accepter le retour de commandes entières ou des délais de paiement de plus de 60 jours."] },
+
+  "C-R09": { show: ["company", "client", "contact", "order"],
+    ca: ["Trucada del conseller delegat d'un client de Miami",
+      "Ets export manager de NutriSalut Labs, un fabricant de complements alimentaris de Reus. Et truca Michael Reed, conseller delegat de WellLife Distribution, pel contenidor que li vau enviar.",
+      "Entendre el problema, proposar un pla per resoldre'l, repartir els costos dins del marge i protegir la relació sense acceptar una responsabilitat il·limitada.",
+      "Pagar correccions sota supervisió de les autoritats (fins a 3.500 USD), enviar materials corregits en 48 hores i donar suport documental.",
+      "Amb autorització del director general: pagar també costos de magatzem fins a 2.000 USD, o una reexportació a Espanya.",
+      "Retornar avançaments deixant la mercaderia al client, compensar vendes perdudes ni reconèixer responsabilitats superiors al valor de la factura."],
+    es: ["Llamada del consejero delegado de un cliente de Miami",
+      "Eres export manager de NutriSalut Labs, un fabricante de complementos alimenticios de Reus. Te llama Michael Reed, consejero delegado de WellLife Distribution, por el contenedor que le enviasteis.",
+      "Entender el problema, proponer un plan para resolverlo, repartir los costes dentro del margen y proteger la relación sin aceptar una responsabilidad ilimitada.",
+      "Pagar correcciones bajo supervisión de las autoridades (hasta 3.500 USD), enviar materiales corregidos en 48 horas y dar apoyo documental.",
+      "Con autorización del director general: pagar también costes de almacén hasta 2.000 USD, o una reexportación a España.",
+      "Devolver anticipos dejando la mercancía al cliente, compensar ventas perdidas ni reconocer responsabilidades superiores al valor de la factura."],
+    en: ["Call from the CEO of a customer in Miami",
+      "You are export manager at NutriSalut Labs, a food supplement manufacturer in Reus. Michael Reed, CEO of WellLife Distribution, is calling you about the container you shipped to him.",
+      "Understand the problem, propose a plan to solve it, share costs within your authority and protect the relationship without accepting unlimited liability.",
+      "Pay for corrections under the authorities' supervision (up to USD 3,500), send corrected materials within 48 hours and provide document support.",
+      "With the managing director's approval: also pay storage costs up to USD 2,000, or a re-export to Spain.",
+      "Refund advance payments while the customer keeps the goods, compensate lost sales or accept liability above the invoice value."],
+    fr: ["Appel du PDG d'un client de Miami",
+      "Vous êtes export manager chez NutriSalut Labs, fabricant de compléments alimentaires de Reus. Michael Reed, PDG de WellLife Distribution, vous appelle au sujet du conteneur que vous lui avez envoyé.",
+      "Comprendre le problème, proposer un plan pour le résoudre, répartir les coûts dans votre marge et protéger la relation sans accepter une responsabilité illimitée.",
+      "Payer des corrections sous la supervision des autorités (jusqu'à 3 500 USD), envoyer des éléments corrigés sous 48 heures et apporter un soutien documentaire.",
+      "Avec l'accord du directeur général : payer aussi des frais de magasinage jusqu'à 2 000 USD, ou une réexportation vers l'Espagne.",
+      "Rembourser des acomptes en laissant la marchandise au client, compenser des ventes perdues ou reconnaître une responsabilité supérieure à la valeur de la facture."] },
+
+  "C-R10": { show: ["company", "client", "contact", "debt"],
+    ca: ["Cobrament pendent d'un client de Poznań",
+      "Ets responsable de crèdit i exportació de Components Metàl·lics Rubí. Parles amb Piotr Nowak, gerent de Polmet, el client de Poznań que us deu 28.000 € vençuts fa 45 dies.",
+      "Aconseguir un compromís de pagament concret (dates i imports) mantenint-te ferm davant de qualsevol objecció.",
+      "Proposar plans de pagament de fins a 30 dies (per exemple, 50% en 7 dies i 50% en 30) i tractar a part qualsevol reclamació del client.",
+      "Amb autorització del director financer: 3 terminis en 60 dies sense interessos de demora.",
+      "Perdonar deutes, servir comandes noves a clients amb deute vençut ni passar de 60 dies."],
+    es: ["Cobro pendiente de un cliente de Poznań",
+      "Eres responsable de crédito y exportación de Components Metàl·lics Rubí. Hablas con Piotr Nowak, gerente de Polmet, el cliente de Poznań que os debe 28.000 € vencidos hace 45 días.",
+      "Conseguir un compromiso de pago concreto (fechas e importes) manteniéndote firme ante cualquier objeción.",
+      "Proponer planes de pago de hasta 30 días (por ejemplo, 50% en 7 días y 50% en 30) y tratar aparte cualquier reclamación del cliente.",
+      "Con autorización del director financiero: 3 plazos en 60 días sin intereses de demora.",
+      "Perdonar deudas, servir pedidos nuevos a clientes con deuda vencida ni pasar de 60 días."],
+    en: ["Overdue payment from a customer in Poznań",
+      "You are credit and export manager at Components Metàl·lics Rubí. You are speaking to Piotr Nowak, manager of Polmet, the customer in Poznań who owes you €28,000, overdue for 45 days.",
+      "Get a concrete payment commitment (dates and amounts), standing firm against any objection.",
+      "Propose payment plans of up to 30 days (for example, 50% in 7 days and 50% in 30) and deal separately with any claim from the customer.",
+      "With the finance director's approval: 3 instalments over 60 days with no late-payment interest.",
+      "Write off debts, supply new orders to customers with overdue debt or go beyond 60 days."],
+    fr: ["Impayé d'un client de Poznań",
+      "Vous êtes responsable crédit et export de Components Metàl·lics Rubí. Vous parlez avec Piotr Nowak, gérant de Polmet, le client de Poznań qui vous doit 28 000 € échus depuis 45 jours.",
+      "Obtenir un engagement de paiement concret (dates et montants) en restant ferme face à toute objection.",
+      "Proposer des plans de paiement jusqu'à 30 jours (par exemple, 50 % sous 7 jours et 50 % sous 30) et traiter à part toute réclamation du client.",
+      "Avec l'accord du directeur financier : 3 échéances sur 60 jours sans intérêts de retard.",
+      "Annuler des dettes, livrer de nouvelles commandes à des clients avec des impayés ou dépasser 60 jours."] },
+
+  "C-A04": { show: ["company", "client", "contact"],
+    ca: ["Trucada d'un distribuïdor potencial de Suècia",
+      "Ets export manager de Compressors i Eines Pneumàtiques Granollers. Et truca Erik Lindqvist, responsable tècnic de compres de Nordic Verktyg, un distribuïdor suec que encara no us ha fet cap comanda.",
+      "Respondre amb precisió les seves preguntes i aconseguir la primera comanda.",
+      "Explicar i confirmar les condicions estàndard de l'empresa (les teniu al sistema) i oferir formació en línia gratuïta.",
+      "Amb autorització del director tècnic: millorar les condicions estàndard a canvi d'un compromís de compra del distribuïdor.",
+      "Enviar tècnics a l'estranger gratuïtament ni cobrir avaries per mal ús."],
+    es: ["Llamada de un distribuidor potencial de Suecia",
+      "Eres export manager de Compressors i Eines Pneumàtiques Granollers. Te llama Erik Lindqvist, responsable técnico de compras de Nordic Verktyg, un distribuidor sueco que todavía no os ha hecho ningún pedido.",
+      "Responder con precisión a sus preguntas y conseguir el primer pedido.",
+      "Explicar y confirmar las condiciones estándar de la empresa (las tenéis en el sistema) y ofrecer formación en línea gratuita.",
+      "Con autorización del director técnico: mejorar las condiciones estándar a cambio de un compromiso de compra del distribuidor.",
+      "Enviar técnicos al extranjero gratuitamente ni cubrir averías por mal uso."],
+    en: ["Call from a potential distributor in Sweden",
+      "You are export manager at Compressors i Eines Pneumàtiques Granollers. Erik Lindqvist, technical purchasing manager at Nordic Verktyg, a Swedish distributor that has not yet ordered from you, is calling you.",
+      "Answer his questions precisely and win the first order.",
+      "Explain and confirm the company's standard terms (you have them in the system) and offer free online training.",
+      "With the technical director's approval: improve the standard terms in exchange for a purchase commitment from the distributor.",
+      "Send technicians abroad free of charge or cover breakdowns caused by misuse."],
+    fr: ["Appel d'un distributeur potentiel en Suède",
+      "Vous êtes export manager chez Compressors i Eines Pneumàtiques Granollers. Erik Lindqvist, responsable technique des achats de Nordic Verktyg, un distributeur suédois qui ne vous a encore jamais commandé, vous appelle.",
+      "Répondre précisément à ses questions et obtenir la première commande.",
+      "Expliquer et confirmer les conditions standard de l'entreprise (elles sont dans le système) et proposer une formation en ligne gratuite.",
+      "Avec l'accord du directeur technique : améliorer les conditions standard en échange d'un engagement d'achat du distributeur.",
+      "Envoyer des techniciens à l'étranger gratuitement ou couvrir des pannes dues à une mauvaise utilisation."] },
+
+  "C-A05": { show: ["company", "client", "contact", "order"],
+    ca: ["Consulta d'una clienta d'Oslo abans d'una comanda",
+      "Ets tècnic d'exportació de Bombes Hidràuliques Vallès. Et truca Kari Hansen, responsable de qualitat i compres de Fjord Industri, que prepara una comanda.",
+      "Respondre amb precisió, corregir els possibles malentesos i comprometre't a enviar el que calgui.",
+      "Enviar la documentació tècnica i de qualitat vigent de l'empresa i les declaracions que corresponguin a la factura.",
+      "Amb autorització del director de qualitat: enviar documentació que normalment és confidencial, com els informes d'assaig.",
+      "Certificar res que no compleixi les normes ni enviar certificats caducats."],
+    es: ["Consulta de una clienta de Oslo antes de un pedido",
+      "Eres técnico de exportación de Bombes Hidràuliques Vallès. Te llama Kari Hansen, responsable de calidad y compras de Fjord Industri, que prepara un pedido.",
+      "Responder con precisión, corregir los posibles malentendidos y comprometerte a enviar lo necesario.",
+      "Enviar la documentación técnica y de calidad vigente de la empresa y las declaraciones que correspondan en la factura.",
+      "Con autorización del director de calidad: enviar documentación que normalmente es confidencial, como los informes de ensayo.",
+      "Certificar nada que no cumpla las normas ni enviar certificados caducados."],
+    en: ["Query from a customer in Oslo before an order",
+      "You are an export officer at Bombes Hidràuliques Vallès. Kari Hansen, quality and purchasing manager at Fjord Industri, is calling you. She is preparing an order.",
+      "Answer precisely, correct any misunderstandings and commit to sending whatever is needed.",
+      "Send the company's current technical and quality documents and any statements required on the invoice.",
+      "With the quality director's approval: send documents that are normally confidential, such as test reports.",
+      "Certify anything that does not meet the rules or send expired certificates."],
+    fr: ["Question d'une cliente d'Oslo avant une commande",
+      "Vous êtes technicien·ne export chez Bombes Hidràuliques Vallès. Kari Hansen, responsable qualité et achats de Fjord Industri, vous appelle. Elle prépare une commande.",
+      "Répondre avec précision, corriger les éventuels malentendus et vous engager à envoyer ce qui est nécessaire.",
+      "Envoyer la documentation technique et qualité en vigueur de l'entreprise et les déclarations requises sur la facture.",
+      "Avec l'accord du directeur qualité : envoyer des documents normalement confidentiels, comme les rapports d'essai.",
+      "Certifier quoi que ce soit qui ne respecte pas les règles ou envoyer des certificats périmés."] },
+
+  "C-A06": { show: ["company", "client", "contact"],
+    ca: ["Consulta del director financer d'un client nou d'Orà",
+      "Ets responsable d'administració d'exportació d'Envasos i Embalatges Plàstics Martorell. Et truca Karim Haddad, director financer d'Agro Plast Algérie, que prepara la seva primera compra.",
+      "Respondre amb precisió, protegir el cobrament de l'empresa i acordar els passos següents.",
+      "Explicar les condicions de cobrament que exigiu, proposar que cada part pagui les comissions del seu banc i revisar els esborranys dels documents bancaris.",
+      "Amb autorització del director financer: assumir comissions bancàries del client (fins a 480 €) si accepta la resta de condicions.",
+      "Acceptar mitjans de pagament sense garanties ni documents de transport a l'ordre del comprador."],
+    es: ["Consulta del director financiero de un cliente nuevo de Orán",
+      "Eres responsable de administración de exportación de Envasos i Embalatges Plàstics Martorell. Te llama Karim Haddad, director financiero de Agro Plast Algérie, que prepara su primera compra.",
+      "Responder con precisión, proteger el cobro de la empresa y acordar los pasos siguientes.",
+      "Explicar las condiciones de cobro que exigís, proponer que cada parte pague las comisiones de su banco y revisar los borradores de los documentos bancarios.",
+      "Con autorización del director financiero: asumir comisiones bancarias del cliente (hasta 480 €) si acepta el resto de condiciones.",
+      "Aceptar medios de pago sin garantías ni documentos de transporte a la orden del comprador."],
+    en: ["Query from the finance director of a new customer in Oran",
+      "You are export administration manager at Envasos i Embalatges Plàstics Martorell. Karim Haddad, finance director at Agro Plast Algérie, is calling you. He is preparing his first purchase.",
+      "Answer precisely, protect the company's payment and agree on the next steps.",
+      "Explain the payment terms you require, propose that each side pays its own bank's charges and review the drafts of the bank documents.",
+      "With the finance director's approval: cover the customer's bank charges (up to €480) if he accepts the other terms.",
+      "Accept payment methods without guarantees or transport documents made out to the buyer's order."],
+    fr: ["Question du directeur financier d'un nouveau client d'Oran",
+      "Vous êtes responsable de l'administration export d'Envasos i Embalatges Plàstics Martorell. Karim Haddad, directeur financier d'Agro Plast Algérie, vous appelle. Il prépare son premier achat.",
+      "Répondre avec précision, sécuriser l'encaissement de l'entreprise et convenir des étapes suivantes.",
+      "Expliquer les conditions d'encaissement que vous exigez, proposer que chaque partie paie les commissions de sa banque et relire les projets de documents bancaires.",
+      "Avec l'accord du directeur financier : prendre en charge des commissions bancaires du client (jusqu'à 480 €) s'il accepte les autres conditions.",
+      "Accepter des moyens de paiement sans garantie ou des documents de transport à l'ordre de l'acheteur."] },
+
+  "C-A07": { show: ["company", "client", "contact", "order"],
+    ca: ["Trucada d'un client de Stuttgart amb una comanda en preparació",
+      "Coordines les comandes internacionals d'Il·luminació Mediterrània, un fabricant de llums de Rubí. Et truca Hans Becker, comprador de Lichthaus, que té una comanda en preparació.",
+      "Entendre què necessita realment el client, oferir alternatives viables i deixar els canvis confirmats per escrit amb una hora límit.",
+      "Fer canvis a comandes en preparació si el client els confirma avui abans de les 15:00, servir el que hi hagi en estoc i la resta del pròxim lot.",
+      "Amb autorització del cap de logística: no cobrar el reembalatge i enviar unitats pendents per missatger a càrrec vostre (60 €).",
+      "Prometre unitats que no hi ha en estoc, acceptar canvis després de les 15:00 ni modificar comandes sense una proforma nova confirmada."],
+    es: ["Llamada de un cliente de Stuttgart con un pedido en preparación",
+      "Coordinas los pedidos internacionales de Il·luminació Mediterrània, un fabricante de lámparas de Rubí. Te llama Hans Becker, comprador de Lichthaus, que tiene un pedido en preparación.",
+      "Entender qué necesita realmente el cliente, ofrecer alternativas viables y dejar los cambios confirmados por escrito con una hora límite.",
+      "Hacer cambios en pedidos en preparación si el cliente los confirma hoy antes de las 15:00, servir lo que haya en stock y el resto del próximo lote.",
+      "Con autorización del jefe de logística: no cobrar el reembalaje y enviar unidades pendientes por mensajero a vuestro cargo (60 €).",
+      "Prometer unidades que no hay en stock, aceptar cambios después de las 15:00 ni modificar pedidos sin una proforma nueva confirmada."],
+    en: ["Call from a customer in Stuttgart with an order being prepared",
+      "You coordinate international orders at Il·luminació Mediterrània, a lighting manufacturer in Rubí. Hans Becker, buyer at Lichthaus, is calling you. He has an order being prepared.",
+      "Understand what the customer really needs, offer workable alternatives and get the changes confirmed in writing with a cut-off time.",
+      "Change orders being prepared if the customer confirms today before 15:00, supply what is in stock and the rest from the next batch.",
+      "With the logistics manager's approval: waive repacking charges and send outstanding units by courier at your cost (€60).",
+      "Promise units that are not in stock, accept changes after 15:00 or change orders without a new confirmed pro forma."],
+    fr: ["Appel d'un client de Stuttgart avec une commande en préparation",
+      "Vous coordonnez les commandes internationales d'Il·luminació Mediterrània, fabricant de luminaires de Rubí. Hans Becker, acheteur chez Lichthaus, vous appelle. Il a une commande en préparation.",
+      "Comprendre ce dont le client a vraiment besoin, proposer des alternatives réalistes et faire confirmer les changements par écrit avec une heure limite.",
+      "Modifier des commandes en préparation si le client confirme aujourd'hui avant 15 h, livrer ce qui est en stock et le reste avec le prochain lot.",
+      "Avec l'accord du responsable logistique : ne pas facturer le réemballage et envoyer les unités restantes par coursier à vos frais (60 €).",
+      "Promettre des unités qui ne sont pas en stock, accepter des changements après 15 h ou modifier des commandes sans nouvelle facture pro forma confirmée."] },
+
+  "C-A08": { show: ["company", "client", "contact"],
+    ca: ["Trucada d'un client britànic de botigues de decoració",
+      "Ets especialista en comerç exterior de Ceràmica Decorativa La Bisbal. Et truca James Whitmore, propietari de Hampton Home Stores, una cadena de 6 botigues de Londres que us compra des de fa anys.",
+      "Entendre què demana, explicar-li les opcions amb costos reals i orientar-lo cap a la solució més convenient per a totes dues parts.",
+      "Vendre en DAP amb declaració d'origen, recomanar agents de duanes al Regne Unit i explicar els procediments d'importació.",
+      "Amb autorització del director d'exportació: vendre amb altres Incoterms, ajustant el preu.",
+      "Fer-vos càrrec de costos o impostos al Regne Unit sense ajustar el preu ni donar informació fiscal incorrecta."],
+    es: ["Llamada de un cliente británico de tiendas de decoración",
+      "Eres especialista en comercio exterior de Ceràmica Decorativa La Bisbal. Te llama James Whitmore, propietario de Hampton Home Stores, una cadena de 6 tiendas de Londres que os compra desde hace años.",
+      "Entender qué pide, explicarle las opciones con costes reales y orientarle hacia la solución más conveniente para ambas partes.",
+      "Vender en DAP con declaración de origen, recomendar agentes de aduanas en el Reino Unido y explicar los procedimientos de importación.",
+      "Con autorización del director de exportación: vender con otros Incoterms, ajustando el precio.",
+      "Haceros cargo de costes o impuestos en el Reino Unido sin ajustar el precio ni dar información fiscal incorrecta."],
+    en: ["Call from a British customer with homeware shops",
+      "You are a foreign trade specialist at Ceràmica Decorativa La Bisbal. James Whitmore, owner of Hampton Home Stores, a chain of 6 shops in London that has bought from you for years, is calling you.",
+      "Understand what he is asking for, explain the options with real costs and steer him towards the solution that suits both sides best.",
+      "Sell DAP with a statement on origin, recommend customs agents in the UK and explain import procedures.",
+      "With the export director's approval: sell under other Incoterms, adjusting the price.",
+      "Take on costs or taxes in the UK without adjusting the price or give incorrect tax information."],
+    fr: ["Appel d'un client britannique de magasins de décoration",
+      "Vous êtes spécialiste du commerce international chez Ceràmica Decorativa La Bisbal. James Whitmore, propriétaire de Hampton Home Stores, une chaîne de 6 magasins à Londres qui vous achète depuis des années, vous appelle.",
+      "Comprendre ce qu'il demande, lui expliquer les options avec les coûts réels et l'orienter vers la solution la plus avantageuse pour les deux parties.",
+      "Vendre en DAP avec une déclaration d'origine, recommander des agents en douane au Royaume-Uni et expliquer les procédures d'importation.",
+      "Avec l'accord du directeur export : vendre avec d'autres Incoterms en ajustant le prix.",
+      "Prendre en charge des coûts ou des taxes au Royaume-Uni sans ajuster le prix ou donner des informations fiscales incorrectes."] },
+
+  "C-A09": { show: ["company", "client", "contact"],
+    ca: ["Trucada del director de compres d'un client de Toronto",
+      "Ets export manager de Mobles de Jardí Costa Daurada. Et truca Daniel Tremblay, director de compres de Northern Patio, que vol tancar una comanda d'un contenidor de 40' per 38.000 €.",
+      "Entendre què vol el client, aconsellar-lo amb arguments tècnics i fiscals i tancar la venda en unes condicions segures per a l'empresa.",
+      "Proposar l'Incoterm que convingui a totes dues parts i fer-vos càrrec de la càrrega i dels tràmits d'exportació als vostres magatzems.",
+      "Amb autorització del director comercial: lliurar la mercaderia al port de Barcelona amb el vostre transport per 350 € més.",
+      "Facturar sense IVA si no teniu garantida la prova d'exportació."],
+    es: ["Llamada del director de compras de un cliente de Toronto",
+      "Eres export manager de Mobles de Jardí Costa Daurada. Te llama Daniel Tremblay, director de compras de Northern Patio, que quiere cerrar un pedido de un contenedor de 40' por 38.000 €.",
+      "Entender qué quiere el cliente, aconsejarle con argumentos técnicos y fiscales y cerrar la venta en unas condiciones seguras para la empresa.",
+      "Proponer el Incoterm que convenga a ambas partes y haceros cargo de la carga y de los trámites de exportación en vuestros almacenes.",
+      "Con autorización del director comercial: entregar la mercancía en el puerto de Barcelona con vuestro transporte por 350 € más.",
+      "Facturar sin IVA si no tenéis garantizada la prueba de exportación."],
+    en: ["Call from the purchasing director of a customer in Toronto",
+      "You are export manager at Mobles de Jardí Costa Daurada. Daniel Tremblay, purchasing director at Northern Patio, is calling you. He wants to close an order for a 40' container worth €38,000.",
+      "Understand what the customer wants, advise him with technical and tax arguments and close the sale on terms that are safe for the company.",
+      "Propose the Incoterm that suits both sides and handle loading and export formalities at your warehouses.",
+      "With the sales director's approval: deliver the goods to the port of Barcelona with your own transport for €350 more.",
+      "Invoice without VAT if you do not have guaranteed proof of export."],
+    fr: ["Appel du directeur des achats d'un client de Toronto",
+      "Vous êtes export manager chez Mobles de Jardí Costa Daurada. Daniel Tremblay, directeur des achats de Northern Patio, vous appelle. Il veut conclure une commande d'un conteneur de 40' pour 38 000 €.",
+      "Comprendre ce que veut le client, le conseiller avec des arguments techniques et fiscaux et conclure la vente à des conditions sûres pour l'entreprise.",
+      "Proposer l'Incoterm qui convient aux deux parties et prendre en charge le chargement et les formalités d'export dans vos entrepôts.",
+      "Avec l'accord du directeur commercial : livrer la marchandise au port de Barcelone avec votre transport pour 350 € de plus.",
+      "Facturer sans TVA si vous n'avez pas la garantie de la preuve d'exportation."] },
+
+  "C-A10": { show: ["company", "client", "contact", "payment"],
+    ca: ["Trucada urgent d'una clienta de Bogotà",
+      "Ets responsable de comerç exterior d'Olis i Conserves de l'Ebre. Et truca Valentina Gómez, cap d'importacions d'Importadora Gourmet Andina, per l'enviament que li vau fer a Cartagena.",
+      "Entendre el problema i resoldre'l ràpidament sense posar en risc el cobrament.",
+      "Corregir o completar documents de l'operació (per exemple, amb l'asseguradora), enviar-ne còpia a la clienta i al banc, i explicar-li com retirar la documentació.",
+      "Amb autorització del director financer: assumir fins a 240 USD de demores.",
+      "Lliurar documents sense cobrar, enviar originals directament a la clienta ni modificar documents."],
+    es: ["Llamada urgente de una clienta de Bogotá",
+      "Eres responsable de comercio exterior de Olis i Conserves de l'Ebre. Te llama Valentina Gómez, jefa de importaciones de Importadora Gourmet Andina, por el envío que le hicisteis a Cartagena.",
+      "Entender el problema y resolverlo rápidamente sin poner en riesgo el cobro.",
+      "Corregir o completar documentos de la operación (por ejemplo, con la aseguradora), enviar copia a la clienta y al banco, y explicarle cómo retirar la documentación.",
+      "Con autorización del director financiero: asumir hasta 240 USD de demoras.",
+      "Entregar documentos sin cobrar, enviar originales directamente a la clienta ni modificar documentos."],
+    en: ["Urgent call from a customer in Bogotá",
+      "You are foreign trade manager at Olis i Conserves de l'Ebre. Valentina Gómez, import manager at Importadora Gourmet Andina, is calling you about the shipment you sent her to Cartagena.",
+      "Understand the problem and solve it quickly without putting payment at risk.",
+      "Correct or complete the transaction's documents (for example, with the insurer), send copies to the customer and the bank, and explain how she can collect the documents.",
+      "With the finance director's approval: cover up to USD 240 of demurrage.",
+      "Release documents without payment, send originals directly to the customer or alter documents."],
+    fr: ["Appel urgent d'une cliente de Bogota",
+      "Vous êtes responsable du commerce international d'Olis i Conserves de l'Ebre. Valentina Gómez, responsable import d'Importadora Gourmet Andina, vous appelle au sujet de l'envoi que vous lui avez fait à Carthagène.",
+      "Comprendre le problème et le résoudre rapidement sans mettre l'encaissement en danger.",
+      "Corriger ou compléter des documents de l'opération (par exemple avec l'assureur), en envoyer une copie à la cliente et à la banque, et lui expliquer comment retirer les documents.",
+      "Avec l'accord du directeur financier : prendre en charge jusqu'à 240 USD de surestaries.",
+      "Remettre des documents sans paiement, envoyer des originaux directement à la cliente ou modifier des documents."] },
+
+  // NEGOCIACIÓ: només l'objectiu visible passa a general
+  "C-N04": { obj: {
+    ca: "Tancar unes condicions de pagament dins de la política de l'empresa i saber-les justificar.",
+    es: "Cerrar unas condiciones de pago dentro de la política de la empresa y saber justificarlas.",
+    en: "Agree payment terms within the company's policy and be able to justify them.",
+    fr: "Conclure des conditions de paiement conformes à la politique de l'entreprise et savoir les justifier." } },
+  "C-N05": { obj: {
+    ca: "Aplicar un augment de preu justificat mantenint el client.",
+    es: "Aplicar una subida de precio justificada manteniendo al cliente.",
+    en: "Apply a justified price increase while keeping the customer.",
+    fr: "Appliquer une hausse de prix justifiée en gardant le client." } },
+  "C-N06": { obj: {
+    ca: "Acordar una fórmula de facturació que protegeixi el vostre marge.",
+    es: "Acordar una fórmula de facturación que proteja vuestro margen.",
+    en: "Agree an invoicing formula that protects your margin.",
+    fr: "Convenir d'une formule de facturation qui protège votre marge." } },
+  "C-N07": { obj: {
+    ca: "Tancar el canvi de condicions amb un preu que cobreixi tots els costos.",
+    es: "Cerrar el cambio de condiciones con un precio que cubra todos los costes.",
+    en: "Close the change of terms at a price that covers all costs.",
+    fr: "Conclure le changement de conditions à un prix qui couvre tous les coûts." } },
+  "C-N08": { obj: {
+    ca: "Acordar l'exclusivitat amb garanties per a l'empresa.",
+    es: "Acordar la exclusividad con garantías para la empresa.",
+    en: "Agree the exclusivity with safeguards for the company.",
+    fr: "Convenir de l'exclusivité avec des garanties pour l'entreprise." } },
+  "C-N09": { obj: {
+    ca: "Acordar un pla per recuperar el deute mantenint la relació si és viable.",
+    es: "Acordar un plan para recuperar la deuda manteniendo la relación si es viable.",
+    en: "Agree a plan to recover the debt, keeping the relationship if it is viable.",
+    fr: "Convenir d'un plan pour récupérer la dette en préservant la relation si c'est viable." } },
+  "C-N10": { obj: {
+    ca: "Tancar l'acord protegint la inversió de l'empresa i amb un preu rendible.",
+    es: "Cerrar el acuerdo protegiendo la inversión de la empresa y con un precio rentable.",
+    en: "Close the deal protecting the company's investment and at a profitable price.",
+    fr: "Conclure l'accord en protégeant l'investissement de l'entreprise et à un prix rentable." } }
+};
+
 // GLOSSARI (1/2) · cada terme en català, castellà, anglès i francès. "a" = sigla que es ressalta al text.
 const GLOSSARY_1 = {
   abonament: { ca: ["Abonament (nota de crèdit)", "Document que anul·la o redueix, totalment o en part, l'import d'una factura ja emesa."], es: ["Abono (nota de crédito)", "Documento que anula o reduce, total o parcialmente, el importe de una factura ya emitida."], en: ["Credit note", "Document that cancels or reduces all or part of an invoice already issued."], fr: ["Avoir", "Document qui annule ou réduit, en tout ou en partie, le montant d'une facture déjà émise."] },
@@ -3999,6 +4834,7 @@ const GLOSSARY_2 = {
 
 const CASES_DB = [].concat(CASES_T_R, CASES_T_A, CASES_T_N, CASES_C_R, CASES_C_A, CASES_C_N);
 const GLOSSARY = Object.assign({}, GLOSSARY_1, GLOSSARY_2);
+applyCaseOverlay(Object.assign({}, OVERLAY_T, OVERLAY_C));
 
 // ============================================================================
 // 3. ESTAT I PREFERÈNCIES
@@ -4174,6 +5010,36 @@ function getLocalizedCase(c, lang) {
   return c[lk(lang)] || c.ca;
 }
 
+// Textos reals del cas (per a la IA avaluadora i l'informe): abans de la retallada d'ajudes
+function getCaseTruth(c, lang) {
+  const loc = getLocalizedCase(c, lang);
+  return loc.truth || loc;
+}
+
+// Retallada progressiva: als nivells mitjà i avançat, l'alumne veu textos neutres
+// i part de la fitxa només es pot veure amb «Consultar el sistema» durant la trucada
+function applyCaseOverlay(ov) {
+  CASES_DB.forEach(function(c) {
+    const o = ov[c.id];
+    if (!o) return;
+    ['ca', 'es', 'en', 'fr'].forEach(function(k) {
+      const loc = c[k];
+      if (!loc) return;
+      loc.truth = { title: loc.title, situation: loc.situation, objective: loc.objective, can: loc.can, approval: loc.approval, cannot: loc.cannot };
+      if (o.obj && o.obj[k]) loc.objective = o.obj[k];
+      const a = o[k];
+      if (a) { loc.title = a[0]; loc.situation = a[1]; loc.objective = a[2]; loc.can = a[3]; loc.approval = a[4]; loc.cannot = a[5]; }
+    });
+    if (o.show) c.show = o.show;
+  });
+}
+
+function visibleSheet(c) { return c.show ? c.sheet.filter(function(r) { return c.show.indexOf(r[0]) !== -1; }) : c.sheet; }
+function systemSheet(c) { return c.show ? c.sheet.filter(function(r) { return c.show.indexOf(r[0]) === -1; }) : []; }
+function hasSystem(c) { return systemSheet(c).length > 0; }
+// Les parts que donarien pistes només s'obren quan ha començat la trucada
+function callStarted() { return !!state.callStartedAt; }
+
 // Valor d'una fila de la fitxa: [clau, valor] o [clau, ca, es, en, fr]
 function sheetValue(row, lang) {
   if (row.length === 2) return row[1];
@@ -4237,7 +5103,11 @@ function openCase(caseId) {
   state.activeCase = found;
   state.messages = [];
   state.lastEval = null;
-  state.tipsViewed = found.difficulty !== 'avancat';
+  state.tipsViewed = found.difficulty === 'basic';
+  state.tipsViewedAt = null;
+  state.systemViewedAt = null;
+  state.callStartedAt = null;
+  state.callEndedAt = null;
   document.getElementById('catalog-view').classList.add('hidden');
   document.getElementById('call-view').classList.remove('hidden');
   document.getElementById('transcript-feed').innerHTML = '';
@@ -4271,21 +5141,54 @@ function loadCaseBriefing(c) {
   document.getElementById('prep-situation').innerHTML = withGlossary(loc.situation, c.terms);
   document.getElementById('prep-objective').innerHTML = '🎯 ' + withGlossary(loc.objective, c.terms);
   document.getElementById('prep-margin').innerHTML = marginHtml(loc, c.terms);
-  document.getElementById('prep-sheet').innerHTML = c.sheet.map(function(row) {
-    return '<tr><th>' + escapeHtml(labels[row[0]] || row[0]) + '</th><td>' + withGlossary(sheetValue(row), c.terms) + '</td></tr>';
-  }).join('');
-  renderTips(c, loc);
   renderHowItWorks(c);
-  document.getElementById('prep-gl-list').innerHTML = c.terms.map(function(id) {
-    const e = glossaryEntry(id);
-    return e ? '<div class="gl-item"><b>' + escapeHtml(e.term) + '</b><br>' + escapeHtml(e.def) + '</div>' : '';
-  }).join('');
   setText('ui-lbl-glossary', '📖 ' + t('lblGlossary') + ' (' + c.terms.length + ')');
+  renderGatedParts();
 
   // Resum per al panell de la trucada
   setText('brief-title', loc.title);
   document.getElementById('brief-context').innerHTML = withGlossary(loc.objective, c.terms);
   document.getElementById('brief-margin').innerHTML = marginHtml(loc, c.terms);
+}
+
+function sheetRowsHtml(rows, terms, sys) {
+  const labels = t('sheetLabels');
+  return rows.map(function(row) {
+    return '<tr' + (sys ? ' class="sys-row"' : '') + '><th>' + (sys ? '📂 ' : '') + escapeHtml(labels[row[0]] || row[0]) + '</th><td>' + withGlossary(sheetValue(row), terms) + '</td></tr>';
+  }).join('');
+}
+
+// Fitxa, consells, glossari i dades del sistema segons el moment de la trucada
+function renderGatedParts() {
+  const c = state.activeCase;
+  if (!c) return;
+  const loc = getLocalizedCase(c);
+  const sys = hasSystem(c);
+  const sysShown = state.systemViewedAt !== null;
+  document.getElementById('prep-sheet').innerHTML = sheetRowsHtml(visibleSheet(c), c.terms, false) + (sysShown ? sheetRowsHtml(systemSheet(c), c.terms, true) : '');
+  renderTips(c, loc);
+  const glLocked = sys && !callStarted();
+  document.getElementById('prep-gl-list').innerHTML = glLocked
+    ? '<p class="locked-note">🔒 ' + escapeHtml(t('glossaryLocked')) + '</p>'
+    : c.terms.map(function(id) {
+        const e = glossaryEntry(id);
+        return e ? '<div class="gl-item"><b>' + escapeHtml(e.term) + '</b><br>' + escapeHtml(e.def) + '</div>' : '';
+      }).join('');
+  const wrap = document.getElementById('sys-wrap');
+  if (!sys) { wrap.innerHTML = ''; return; }
+  if (sysShown) {
+    wrap.innerHTML = '<h4>📂 ' + escapeHtml(t('systemTitle')) + '</h4><table class="sheet-table">' + sheetRowsHtml(systemSheet(c), c.terms, false) + '</table>';
+  } else {
+    const can = callStarted();
+    wrap.innerHTML = '<button class="btn btn-outline" style="width:100%; justify-content:center;" onclick="consultSystem()"' + (can ? '' : ' disabled') + '>📂 ' + escapeHtml(t('btnSystem')) + '</button>' +
+      '<p class="locked-note">' + escapeHtml(can ? t('systemHintCall') : t('systemHintBefore')) + '</p>';
+  }
+}
+
+function consultSystem() {
+  if (!state.activeCase || !callStarted() || state.systemViewedAt !== null) return;
+  state.systemViewedAt = state.callActive ? state.callSeconds : -1;
+  renderGatedParts();
 }
 
 function renderHowItWorks(c) {
@@ -4297,7 +5200,10 @@ function renderHowItWorks(c) {
     min: Math.round(CALL_MAX_SECONDS / 60)
   };
   setText('ui-how-title', t('howTitle'));
-  document.getElementById('how-list').innerHTML = t('howItems').map(function(item) {
+  const items = t('howItems').slice();
+  if (hasSystem(c)) items.push(t('howSystem'));
+  if (c.difficulty !== 'basic') items.push(hasSystem(c) ? t('howTipsCall') : t('howTipsClick'));
+  document.getElementById('how-list').innerHTML = items.map(function(item) {
     return '<li>' + item.replace(/\{(\w+)\}/g, function(m, k) { return vals[k] !== undefined ? escapeHtml(String(vals[k])) : m; }) + '</li>';
   }).join('');
   let closed = false;
@@ -4312,16 +5218,21 @@ function saveHowState(isOpen) {
 function renderTips(c, loc) {
   const wrap = document.getElementById('prep-tips-wrap');
   const list = '<ul class="tips-list">' + loc.tips.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>';
-  if (c.difficulty !== 'avancat' || state.tipsViewed) {
-    wrap.innerHTML = '<div class="sec-lbl">💡 ' + escapeHtml(t('lblTips')) + '</div>' + list;
+  const head = '<div class="sec-lbl">💡 ' + escapeHtml(t('lblTips')) + '</div>';
+  if (c.difficulty === 'basic' || state.tipsViewed) {
+    wrap.innerHTML = head + list;
+  } else if (hasSystem(c) && !callStarted()) {
+    wrap.innerHTML = head + '<button class="btn btn-outline" style="font-size:0.85rem;" disabled>👁 ' + escapeHtml(t('btnShowTips')) + '</button>' +
+      '<p class="locked-note">🔒 ' + escapeHtml(t('tipsLocked')) + '</p>';
   } else {
-    wrap.innerHTML = '<div class="sec-lbl">💡 ' + escapeHtml(t('lblTips')) + '</div>' +
-      '<button class="btn btn-outline" style="font-size:0.85rem;" onclick="revealTips()">👁 ' + escapeHtml(t('btnShowTips')) + '</button>';
+    wrap.innerHTML = head + '<button class="btn btn-outline" style="font-size:0.85rem;" onclick="revealTips()">👁 ' + escapeHtml(t('btnShowTips')) + '</button>';
   }
 }
 
 function revealTips() {
+  if (state.activeCase && hasSystem(state.activeCase) && !callStarted()) return;
   state.tipsViewed = true;
+  state.tipsViewedAt = state.callActive ? state.callSeconds : (callStarted() ? -1 : -2);
   if (state.activeCase) renderTips(state.activeCase, getLocalizedCase(state.activeCase));
 }
 
@@ -4383,7 +5294,7 @@ const PROMPTS = {
       "- Si l'alumne et demana dades que no consten a l'escenari (números de referència, noms, dates, quantitats), inventa-les de manera coherent i mantén-les durant tota la trucada.",
       "- Reacciona a com et tracta: si és empàtic, clar i concret, et vas calmant; si és vague, brusc o evasiu, la tensió augmenta.",
       "- Si l'alumne et diu que ha de consultar una condició amb el seu responsable, accepta-ho amb naturalitat: espera un moment o accepta que et torni a trucar, i continua quan et doni la resposta.",
-      "- El text de l'alumne prové d'un reconeixement de veu automàtic i pot tenir errors. Si una frase no s'entén, demana que la repeteixi com faries per telèfon.",
+      "- El text de l'alumne prové d'un reconeixement de veu automàtic i té errors freqüents: paraules canviades per altres que sonen semblant (per exemple, «ben unitats» en lloc de «vint unitats»), xifres i noms mal escrits o frases sense puntuació. Interpreta sempre el que l'alumne volia dir segons com sona i segons les dades del cas i de la conversa, com faries en una trucada amb mala cobertura, i respon a això. No comentis mai la transcripció ni corregeixis l'alumne per aquests errors. Només si una xifra, una data o un nom important és realment ambigu, confirma-ho de manera natural («Perdoni, m'ha dit vint unitats?»). Si una frase no s'entén gens, demana que la repeteixi com faries per telèfon.",
       "DETECCIÓ DE REPETICIONS I EVASIVES:",
       "- Si l'alumne repeteix els mateixos arguments sense aportar res de nou, dona voltes o no respon la teva pregunta, digues-li obertament que no t'està resolent el problema i que necessites una resposta concreta.",
       "DETECCIÓ DE SILENCIS:",
@@ -4418,7 +5329,7 @@ const PROMPTS = {
       "- Si el alumno te pide datos que no constan en el escenario (números de referencia, nombres, fechas, cantidades), invéntalos de forma coherente y mantenlos durante toda la llamada.",
       "- Reacciona a cómo te trata: si es empático, claro y concreto, te vas calmando; si es vago, brusco o evasivo, la tensión aumenta.",
       "- Si el alumno te dice que debe consultar una condición con su responsable, acéptalo con naturalidad: espera un momento o acepta que te vuelva a llamar, y continúa cuando te dé la respuesta.",
-      "- El texto del alumno procede de un reconocimiento de voz automático y puede tener errores. Si una frase no se entiende, pide que la repita como harías por teléfono.",
+      "- El texto del alumno procede de un reconocimiento de voz automático y tiene errores frecuentes: palabras cambiadas por otras que suenan parecido (por ejemplo, «beinte» o «veinti» por «veinte», «a ver» por «haber»), cifras y nombres mal escritos o frases sin puntuación. Interpreta siempre lo que el alumno quería decir según cómo suena y según los datos del caso y de la conversación, como harías en una llamada con mala cobertura, y responde a eso. No comentes nunca la transcripción ni corrijas al alumno por estos errores. Solo si una cifra, una fecha o un nombre importante es realmente ambiguo, confírmalo con naturalidad («Perdone, ¿me ha dicho veinte unidades?»). Si una frase no se entiende en absoluto, pide que la repita como harías por teléfono.",
       "DETECCIÓN DE REPETICIONES Y EVASIVAS:",
       "- Si el alumno repite los mismos argumentos sin aportar nada nuevo, da rodeos o no responde a tu pregunta, dile abiertamente que no te está resolviendo el problema y que necesitas una respuesta concreta.",
       "DETECCIÓN DE SILENCIOS:",
@@ -4453,7 +5364,7 @@ const PROMPTS = {
       "- If the student asks for data not given in the scenario (reference numbers, names, dates, quantities), invent consistent details and keep them for the whole call.",
       "- React to how you are treated: if the student is empathetic, clear and specific, calm down gradually; if vague, abrupt or evasive, the tension rises.",
       "- If the student says they need to check a condition with their manager, accept it naturally: hold for a moment or agree to a call-back, and continue once they give you the answer.",
-      "- The student's text comes from automatic speech recognition and may contain errors. If a sentence makes no sense, ask them to repeat it as you would on the phone.",
+      "- The student's text comes from automatic speech recognition and often contains errors: words replaced by others that sound similar (for example «fifty» for «fifteen», «right» for «write», «for» for «four»), misspelt figures and names, or sentences without punctuation. Always work out what the student meant from how it sounds and from the case data and the conversation, as you would on a call with a bad line, and respond to that. Never comment on the transcription or correct the student for these errors. Only if a key figure, date or name is genuinely ambiguous, check it naturally («Sorry, did you say fifteen units?»). If a sentence makes no sense at all, ask them to repeat it as you would on the phone.",
       "REPETITION & EVASION DETECTION:",
       "- If the student repeats the same arguments without adding anything new, goes round in circles or avoids your question, tell them openly that they are not solving your problem and you need a concrete answer.",
       "SILENCE DETECTION:",
@@ -4488,7 +5399,7 @@ const PROMPTS = {
       "- Si l'apprenant demande des données absentes du scénario (références, noms, dates, quantités), inventez-les de façon cohérente et gardez-les pendant tout l'appel.",
       "- Réagissez à la manière dont on vous traite : si l'apprenant est empathique, clair et concret, vous vous calmez ; s'il est vague, brusque ou évasif, la tension monte.",
       "- Si l'apprenant dit qu'il doit vérifier une condition auprès de son responsable, acceptez-le naturellement : patientez un instant ou acceptez qu'il vous rappelle, puis poursuivez quand il vous donne la réponse.",
-      "- Le texte de l'apprenant provient d'une reconnaissance vocale automatique et peut contenir des erreurs. Si une phrase est incompréhensible, demandez-lui de répéter comme au téléphone.",
+      "- Le texte de l'apprenant provient d'une reconnaissance vocale automatique et contient souvent des erreurs : des mots remplacés par d'autres qui se prononcent de la même façon (par exemple « vain » ou « vin » pour « vingt », « sang » pour « cent », « ces » pour « sept »), des chiffres et des noms mal écrits ou des phrases sans ponctuation. Interprétez toujours ce que l'apprenant voulait dire d'après le son et d'après les données du cas et de la conversation, comme lors d'un appel avec une mauvaise réception, et répondez à cela. Ne commentez jamais la transcription et ne corrigez pas l'apprenant pour ces erreurs. Seulement si un chiffre, une date ou un nom important est vraiment ambigu, vérifiez-le naturellement (« Pardon, vous avez dit vingt unités ? »). Si une phrase est totalement incompréhensible, demandez-lui de répéter comme au téléphone.",
       "DÉTECTION DES RÉPÉTITIONS ET DES ESQUIVES :",
       "- Si l'apprenant répète les mêmes arguments sans avancer, tourne en rond ou ne répond pas à votre question, dites-lui ouvertement qu'il ne résout pas votre problème et que vous attendez une réponse concrète.",
       "DÉTECTION DES SILENCES :",
@@ -4797,6 +5708,7 @@ function beginCallSession() {
   state.callActive = true;
   state.callStartedAt = new Date().toISOString();
   state.callEndedAt = null;
+  renderGatedParts();
   setPrepCollapsed(true);
   state.messages = [];
   state.callSeconds = 0;
@@ -4832,7 +5744,7 @@ function beginCallSession() {
 
 function endCall(reason) {
   const wasActive = state.callActive;
-  if (wasActive) state.callEndedAt = new Date().toISOString();
+  if (wasActive) { state.callEndedAt = new Date().toISOString(); setTimeout(renderGatedParts, 0); }
   state.callActive = false;
   state.isThinking = false;
   state.finalText = '';
@@ -5309,7 +6221,10 @@ function computeMetrics() {
     avgWords: turns.length ? Math.round(words / turns.length) : 0,
     silences: state.silenceCount,
     interruptions: state.interruptions,
-    tipsViewed: state.activeCase && state.activeCase.difficulty === 'avancat' ? !!state.tipsViewed : null
+    tipsViewed: state.activeCase && state.activeCase.difficulty !== 'basic' ? !!state.tipsViewed : null,
+    tipsAt: state.tipsViewed ? state.tipsViewedAt : null,
+    systemViewed: state.activeCase && hasSystem(state.activeCase) ? state.systemViewedAt !== null : null,
+    systemAt: state.systemViewedAt
   };
 }
 
@@ -5337,16 +6252,20 @@ function generateFeedback() {
   const c = state.activeCase;
   const langName = I18N[state.lang].langName;
   const loc = getLocalizedCase(c);
+  const truth = getCaseTruth(c, 'ca-ES');
+  const mPre = computeMetrics();
   const levelName = I18N['en-GB'].diffLabels[c.difficulty];
   const catName = I18N['en-GB'].catLabels[c.category];
   const evalPrompt = [
     "You are an experienced vocational teacher of International Trade and Transport (Spanish/Catalan FP, CFGS level) assessing a student's ORAL performance in a simulated professional phone call.",
     "Write EVERY text value of your answer in " + langName + ". Be specific, constructive and concise, and address the student directly (second person).",
     "",
-    "SCENARIO: " + loc.title + " (" + catName + ", level " + levelName + ").",
-    "STUDENT'S SITUATION: " + c.ca.situation,
-    "STUDENT'S OBJECTIVE: " + c.ca.objective,
-    "STUDENT'S AUTHORITY (what the company allows): GREEN, can offer freely: " + c.ca.can + " | AMBER, only with a manager's approval: " + c.ca.approval + " | RED, not allowed: " + c.ca.cannot,
+    "SCENARIO: " + truth.title + " (" + catName + ", level " + levelName + ").",
+    "FULL SITUATION: " + truth.situation,
+    "SUCCESS CRITERION: " + truth.objective,
+    "STUDENT'S AUTHORITY (what the company allows): GREEN, can offer freely: " + truth.can + " | AMBER, only with a manager's approval: " + truth.approval + " | RED, not allowed: " + truth.cannot,
+    (c.ca.truth ? "BEFORE THE CALL the student only saw this briefing: " + c.ca.situation + " Objective shown: " + c.ca.objective + " Authority shown: " + c.ca.can + " / " + c.ca.approval + " / " + c.ca.cannot + "." : ""),
+    (hasSystem(c) ? "The student did NOT know the incident details in advance; they had to find out by asking the caller and could check the internal system data during the call. System data checked: " + (mPre.systemViewed ? "yes, at " + (mPre.systemAt >= 0 ? fmtTime(mPre.systemAt) : "the end of the call") : "no") + ". Value it under resolution: a good professional checks the facts before promising anything." : ""),
     "CASE DATA: " + c.sheet.map(function(r) { return r[0] + ': ' + r[1]; }).join(' / '),
     "HIDDEN BRIEF OF THE CALLER (what would really satisfy them): " + c.brief,
     "(The case texts above are in Catalan; your answer must be in " + langName + ".)",
@@ -5456,7 +6375,8 @@ function renderEvaluation(r, targetId) {
     '<div class="metric"><b>' + (m.avgWords || 0) + '</b><span>' + escapeHtml(t('metWords')) + '</span></div>' +
     '<div class="metric"><b>' + (m.silences || 0) + '</b><span>' + escapeHtml(t('metSilences')) + '</span></div>' +
     '<div class="metric"><b>' + (m.interruptions || 0) + '</b><span>' + escapeHtml(t('metInterruptions')) + '</span></div>' +
-    (m.tipsViewed === true || m.tipsViewed === false ? '<div class="metric"><b>' + escapeHtml(m.tipsViewed ? t('yes') : t('no')) + '</b><span>' + escapeHtml(t('metTips')) + '</span></div>' : '') +
+    (m.tipsViewed === true || m.tipsViewed === false ? '<div class="metric"><b>' + escapeHtml(whenLabel(m.tipsViewed, m.tipsAt)) + '</b><span>' + escapeHtml(t('metTips')) + '</span></div>' : '') +
+    (m.systemViewed === true || m.systemViewed === false ? '<div class="metric"><b>' + escapeHtml(whenLabel(m.systemViewed, m.systemAt)) + '</b><span>' + escapeHtml(t('metSystem')) + '</span></div>' : '') +
   '</div>';
 
   if (d.margin && d.margin.status) {
@@ -5491,7 +6411,7 @@ function renderEvaluation(r, targetId) {
 
   const caseObj = CASES_DB.find(function(x) { return x.id === r.caseId; });
   if (caseObj) {
-    const cl = getLocalizedCase(caseObj, r.lang);
+    const cl = getCaseTruth(caseObj, r.lang);
     html += '<div class="eval-box" style="margin-top:16px;"><h3>⚖️ ' + escapeHtml(t('lblCaseMargin')) + '</h3>' +
       '<p style="font-size:0.85rem; margin-bottom:4px;">🟢 ' + escapeHtml(cl.can) + '</p>' +
       '<p style="font-size:0.85rem; margin-bottom:4px;">🟡 ' + escapeHtml(cl.approval) + '</p>' +
@@ -5511,6 +6431,14 @@ function renderEvaluation(r, targetId) {
 
   state.lang = prevLang;
   panel.innerHTML = html;
+}
+
+// «No», «Sí · 02:15», «Sí · abans de la trucada», «Sí · després de penjar»
+function whenLabel(viewed, at) {
+  if (!viewed) return t('no');
+  if (typeof at !== 'number') return t('yes');
+  if (at >= 0) return t('yes') + ' · ' + fmtTime(at);
+  return t('yes') + ' · ' + (at === -2 ? t('whenBefore') : t('whenAfter'));
 }
 
 function makeReportId(caseId, startIso) {
@@ -5542,7 +6470,12 @@ function reportInfo(r) {
     [t('briefDiffLbl'), t('diffDesc')[r.difficulty]],
     [t('lblLanguage'), (I18N[lang] || I18N['ca-ES']).langName]
   ];
-  if (caseObj) rows.push([t('lblObjective'), getLocalizedCase(caseObj, lang).objective]);
+  if (caseObj) {
+    const vis = getLocalizedCase(caseObj, lang), tr = getCaseTruth(caseObj, lang);
+    if (tr.title !== vis.title) rows.push([t('lblRealTopic'), tr.title]);
+    rows.push([t('lblObjective'), vis.objective]);
+    if (tr.objective !== vis.objective) rows.push([t('lblSuccess'), tr.objective]);
+  }
   rows.push([t('lblGenerated'), new Date(r.date).toLocaleString(lang)]);
   rows.push([t('lblReportId'), r.reportId || '—']);
   return rows;
@@ -5575,6 +6508,11 @@ function evaluationAsText(r) {
   const lines = [];
   lines.push(t('evalTitle') + ' — ' + r.caseId + ' · ' + r.title);
   reportInfo(r).forEach(function(row) { lines.push(row[0] + ': ' + row[1]); });
+  const m = r.metrics || {};
+  const ml = [t('metDuration') + ' ' + fmtTime(m.duration || 0), t('metTurns') + ' ' + (m.turns || 0), t('metSilences') + ' ' + (m.silences || 0), t('metInterruptions') + ' ' + (m.interruptions || 0)];
+  if (m.tipsViewed === true || m.tipsViewed === false) ml.push(t('metTips') + ': ' + whenLabel(m.tipsViewed, m.tipsAt));
+  if (m.systemViewed === true || m.systemViewed === false) ml.push(t('metSystem') + ': ' + whenLabel(m.systemViewed, m.systemAt));
+  lines.push(ml.join(' · '));
   lines.push('');
   lines.push(t('evalOverall') + ': ' + r.overall.toFixed(1) + '/10 · ' + (t('outcome')[d.outcome] || ''));
   if (d.outcome_comment) lines.push(d.outcome_comment);
